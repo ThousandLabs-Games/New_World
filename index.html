@@ -49,7 +49,7 @@ p{line-height:1.5}
 .pill.on{background:linear-gradient(135deg,var(--pri),var(--pri2));border-color:transparent;font-weight:700}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
 .lv-soft{background:var(--soft);color:#00222f}.lv-hard{background:var(--hard);color:#2a1800}.lv-spicy{background:var(--spicy);color:#2a0d00}.lv-extreme{background:var(--extreme);color:#fff}
-input[type=text],input[type=number],textarea,select{width:100%;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:1rem;font-family:inherit}
+input[type=text],input[type=number],input[type=password],textarea,select{width:100%;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:1rem;font-family:inherit}
 textarea{min-height:80px}
 label.lb{display:block;margin:12px 0 6px;color:var(--mut);font-size:.9rem;font-weight:600}
 .player{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
@@ -1430,7 +1430,7 @@ BLITZ.africa = {fr:"Afrique & culture", en:"Africa & culture", icon:"[[i:globe]]
 "Marché Sandaga|Sandaga market","Corniche","Wave","Orange Money","Woyofal","Senelec","Tontine","Mariage traditionnel|Traditional wedding","Dot|Bride price","Thé de la paix|Peace tea"
 ]};
 
-const APP = { name:"New World", version:"1.3.1", site:"https://thousandlabs-games.github.io/New_World/", price:"1 000 F", wa:"221711216581", trialDays:7 };
+const APP = { name:"New World", version:"1.3.2", site:"https://thousandlabs-games.github.io/New_World/", price:"1 000 F", wa:"221711216581", trialDays:7 };
 // Clé publique de vérification des codes (paire propre à New World — la clé privée n'est JAMAIS dans ce fichier)
 const PUBKEY = { kty:"EC", crv:"P-256", x:"gwc78zldjurWjIIEKM5X7RrI_YlO1wu8Ic3v4-JFHHw", y:"xnSzDe_6d_eGuJRO8z5d867LmmE07nNn131pkRen0hA", ext:true };
 const LEVELS = ["soft","hard","spicy","extreme"];
@@ -1450,6 +1450,7 @@ lockedT:["Ton essai est terminé","Your trial is over"], lockedP:["Débloque New
 howPay:["1. Envoie {price} par Wave ou Orange Money.\n2. Envoie-nous ton identifiant ci-dessous sur WhatsApp.\n3. Colle le code d'activation reçu.","1. Send {price} via Wave or Orange Money.\n2. Send us your ID below on WhatsApp.\n3. Paste the activation code you receive."],
 yourId:["Ton identifiant","Your ID"], copy:["Copier","Copy"], copied:["Copié !","Copied!"], waBtn:["Écrire sur WhatsApp","Message on WhatsApp"],
 codeLbl:["Code d'activation","Activation code"], activate:["Activer","Activate"], badCode:["Code invalide pour cet appareil.","Invalid code for this device."], okCode:["Merci ! New World est débloqué ","Thank you! New World is unlocked "],
+passOn:["Accès temporaire : {d} restant(es)","Temporary access: {d} left"], passEnd:["Terminer l'accès","End access"], passOk:["Accès temporaire activé pour 2 heures","Temporary access enabled for 2 hours"], passOver:["Accès temporaire terminé","Temporary access ended"], showCode:["Afficher ou masquer","Show or hide"],
 clockT:["L'heure du téléphone a été reculée : l'essai est terminé.","The phone's clock was moved back: the trial has ended."],
 newGroup:["Nouveau groupe","New group"], groupName:["Nom du groupe","Group name"], players:["Joueurs","Players"], addPlayer:["Ajouter un joueur","Add a player"],
 name:["Prénom","Name"], gender:["Genre","Gender"], m:["Homme","Man"], f:["Femme","Woman"],
@@ -1630,6 +1631,23 @@ function toast(msg){ const d=document.createElement("div"); d.className="toast";
 /* ---------- Licence : essai 7 jours + code signé ---------- */
 const LIC = {
   key:null,
+  /* Code maître : seule son empreinte (PBKDF2-SHA256) est ici, jamais la phrase. null = désactivé. */
+  MASTER:null,
+  PASS_MS:2*36e5,
+  norm(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim(); },
+  async isMaster(s){
+    try{
+      if(!this.MASTER || !crypto.subtle) return false;
+      const p=this.norm(s); if(p.length<12) return false;
+      const k=await crypto.subtle.importKey("raw", new TextEncoder().encode(p), "PBKDF2", false, ["deriveBits"]);
+      const b=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:this.b64u(this.MASTER.salt),iterations:this.MASTER.it}, k, 256));
+      const h=this.b64u(this.MASTER.hash); if(h.length!==b.length) return false;
+      let d=0; for(let i=0;i<b.length;i++) d|=b[i]^h[i]; return d===0;
+    }catch(e){ return false; }
+  },
+  async passUntil(){ const u=parseInt(await this.read("pass"),10)||0, n=Date.now(); return (u>n && u<=n+this.PASS_MS+6e4) ? u : 0; },
+  async startPass(){ const u=Date.now()+this.PASS_MS; await this.write("pass", String(u)); ST.lic.pass=u; },
+  async endPass(){ await this.write("pass","0"); if(ST.lic) ST.lic.pass=0; },
   idb(){ return new Promise(res=>{ try{ const r=indexedDB.open("nw_store",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null);}catch(e){res(null);} }); },
   async idbGet(k){ const db=await this.idb(); if(!db) return null; return new Promise(res=>{ try{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>res(q.result==null?null:q.result); q.onerror=()=>res(null);}catch(e){res(null);} }); },
   async idbSet(k,v){ const db=await this.idb(); if(!db) return; try{ db.transaction("kv","readwrite").objectStore("kv").put(v,k);}catch(e){} },
@@ -1662,11 +1680,15 @@ const LIC = {
     await this.write("start", String(start));
     await this.write("seen", String(Math.max(seen, now)));
     const end = start + APP.trialDays*864e5;
-    return {id, active:false, tamper, end, left: end-now, expired: tamper || now>=end};
+    return {id, active:false, tamper, end, left: end-now, expired: tamper || now>=end, pass: await this.passUntil()};
   },
-  async activate(code){ if(await this.verify(ST.lic.id, code)){ await this.write("code", String(code).replace(/\s+/g,"")); ST.lic = {id:ST.lic.id, active:true}; return true; } return false; }
+  async activate(code){ if(await this.verify(ST.lic.id, code)){ await this.write("code", String(code).replace(/\s+/g,"")); await this.write("pass","0"); ST.lic = {id:ST.lic.id, active:true}; return true; } if(await this.isMaster(code)){ await this.startPass(); return "pass"; } return false; }
 };
-const canPlay = () => ST.lic && (ST.lic.active || !ST.lic.expired);
+const passLeft = () => (ST.lic && !ST.lic.active && ST.lic.pass) ? Math.max(0, ST.lic.pass - Date.now()) : 0;
+const canPlay = () => ST.lic && (ST.lic.active || passLeft()>0 || !ST.lic.expired);
+const fmtLeft = ms => { const m=Math.max(1,Math.ceil(ms/6e4)); return m>=60 ? Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min" : m+" min"; };
+/* Fin du code maître : la partie en cours continue, le blocage s'applique au prochain lancement d'un jeu. */
+setInterval(async()=>{ if(ST.lic && !ST.lic.active && ST.lic.pass && Date.now()>=ST.lic.pass){ await LIC.endPass(); toast(t("passOver")); if(["home","lock","settings"].includes(ST.screen)) render(); } }, 15000);
 setInterval(async()=>{ if(ST.lic && !ST.lic.active){ const n=Date.now(); const seen=parseInt(await LIC.read("seen"),10)||n; if(n < seen-10*60*1000){ await LIC.write("tz","1"); ST.lic.tamper=true; ST.lic.expired=true; } else await LIC.write("seen", String(Math.max(seen,n))); if(n>=ST.lic.end) ST.lic.expired=true; } }, 60000);
 
 
@@ -1707,6 +1729,7 @@ const SCREENS = {};
 SCREENS.home = () => {
   let trial = "";
   if(ST.lic){ if(ST.lic.active) trial = `<div class="trial">[[i:check]] ${t("activated")}</div>`;
+    else if(passLeft()>0) trial = `<div class="trial">[[i:timer]] ${t("passOn",{d:fmtLeft(passLeft())})} · <a href="#" data-a="endPass" style="color:#c4b5fd">${t("passEnd")}</a></div>`;
     else if(ST.lic.expired) trial = `<div class="trial" style="border-color:var(--bad)">[[i:lock]] ${t("lockedT")} — <a href="#" data-a="go" data-v="lock" style="color:#f9a8d4">${t("activate")}</a></div>`;
     else { const d=Math.floor(ST.lic.left/864e5); trial = `<div class="trial">[[i:gift]] ${d>=1?t("trialLeft",{n:d}):t("trialHours")} · <a href="#" data-a="go" data-v="lock" style="color:#c4b5fd">${t("activate")}</a></div>`; } }
   return `<div class="center"><div class="logo">New World</div><div class="mut">${t("tagline")}</div></div>${trial}
@@ -1722,11 +1745,12 @@ SCREENS.home = () => {
 /* ---- Écran d'activation ---- */
 SCREENS.lock = () => `${hdr("[[i:unlock]] "+t("activation"))}
   ${ST.lic.active?`<div class="card center"><h2>[[i:check]]</h2><p>${t("activated")}</p></div>`:`
+  ${passLeft()>0?`<div class="card center"><h3>[[i:timer]] ${t("passOn",{d:fmtLeft(passLeft())})}</h3><button class="btn ghost" data-a="endPass">[[i:x]] ${t("passEnd")}</button></div>`:""}
   <div class="card"><h3>${ST.lic.expired?t("lockedT"):"New World"}</h3>${ST.lic.tamper?`<div class="banner">${t("clockT")}</div>`:""}
   <p>${t("lockedP",{price:APP.price})}</p><p class="mut" style="white-space:pre-line">${t("howPay",{price:APP.price})}</p>
   <label class="lb">${t("yourId")}</label><div class="code" id="lid">${esc(ST.lic.id)}</div>
   <div class="row"><button class="btn sm ghost" data-a="copyId">[[i:copy]] ${t("copy")}</button><a class="btn sm ok" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${APP.wa}?text=${encodeURIComponent((L()?"Hello! I want to unlock New World. My ID: ":"Bonjour ! Je veux débloquer New World. Mon identifiant : ")+ST.lic.id)}">[[i:msg]] ${t("waBtn")}</a></div>
-  <label class="lb">${t("codeLbl")}</label><textarea id="code" placeholder="Colle ici le code reçu sur WhatsApp" autocomplete="off" spellcheck="false"></textarea>
+  <label class="lb">${t("codeLbl")}</label><div class="row"><input id="code" type="password" class="grow" placeholder="${L()?"Paste the code received on WhatsApp":"Colle ici le code reçu sur WhatsApp"}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm ghost" style="width:auto" data-a="toggleCode" aria-label="${t("showCode")}">[[i:eye]]</button></div>
   <button class="btn pri" data-a="activate">${t("activate")}</button></div>`}`;
 
 /* ---- Groupes ---- */
@@ -1766,7 +1790,7 @@ SCREENS.settings = () => `${hdr("[[i:sliders]] "+t("settings"))}
   ${ST.set.adult?`<button class="btn sm ghost" data-a="adultReset">${t("adultReset")}</button>`:""}</div>
   <div class="card"><h3>[[i:book]] ${t("rules")}</h3><button class="btn ghost" data-a="showRules" data-v="tod">[[i:flame]] ${t("tod")}</button><button class="btn ghost" data-a="showRules" data-v="intrus">[[i:incognito]] ${t("intrus")}</button><button class="btn ghost" data-a="showRules" data-v="blitz">[[i:zap]] ${t("blitz")}</button></div>
   <div class="card"><h3>[[i:folder]] ${t("mySeries")}</h3><button class="btn ghost" data-a="openCustom" data-v="settings">[[i:flame]] ${t("tod")} · ${ST.custom.length} ${t("cards")}</button><button class="btn ghost" data-a="openPacks" data-v="settings">[[i:incognito]] ${t("intrus")} · ${ST.myPacks.length} ${t("myPacks").toLowerCase()}</button><button class="btn ghost" data-a="openBlLists" data-v="settings">[[i:zap]] ${t("blitz")} · ${ST.blLists.length} ${t("blLists").toLowerCase()}</button></div>
-  <div class="card"><h3>[[i:unlock]] ${t("activation")}</h3><p class="mut small">${t("yourId")} : <b>${esc(ST.lic.id)}</b></p><p>${ST.lic.active?t("activated"):(ST.lic.expired?t("lockedT"):t("trialLeft",{n:Math.max(0,Math.floor(ST.lic.left/864e5))}))}</p>${ST.lic.active?"":`<button class="btn pri" data-a="go" data-v="lock">${t("activate")}</button>`}</div>
+  <div class="card"><h3>[[i:unlock]] ${t("activation")}</h3><p class="mut small">${t("yourId")} : <b>${esc(ST.lic.id)}</b></p><p>${ST.lic.active?t("activated"):passLeft()>0?t("passOn",{d:fmtLeft(passLeft())}):(ST.lic.expired?t("lockedT"):t("trialLeft",{n:Math.max(0,Math.floor(ST.lic.left/864e5))}))}</p>${ST.lic.active?"":`<button class="btn pri" data-a="go" data-v="lock">${t("activate")}</button>`}</div>
   ${installCard(false)}
   <div class="card"><h3>${t("about")}</h3><p><b>New World</b> v${APP.version}<br><span class="mut">${t("madeBy")}</span></p><a class="btn ghost" style="text-decoration:none;text-align:center" href="${APP.site}" target="_blank" rel="noopener">[[i:globe]] ${t("website")}</a></div>`;
 
@@ -2427,7 +2451,9 @@ const ACT = {
   lang: v => { ST.set.lang=v; saveSet(); document.documentElement.lang=v; render(); },
   setT: v => { ST.set[v]=!ST.set[v]; saveSet(); render(); },
   copyId: () => { const s=ST.lic.id; (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t("copied"))).catch(()=>{ const r=document.createRange(); r.selectNode($("#lid")); getSelection().removeAllRanges(); getSelection().addRange(r); toast(s); }); },
-  activate: async () => { const code=$("#code").value.trim(); if(await LIC.activate(code)){ beep("win"); toast(t("okCode")); go("home"); } else { beep("bad"); toast(t("badCode")); } },
+  activate: async () => { const code=$("#code").value.trim(); const r=await LIC.activate(code); if(r==="pass"){ beep("win"); toast(t("passOk")); go("home"); } else if(r){ beep("win"); toast(t("okCode")); go("home"); } else { beep("bad"); toast(t("badCode")); } },
+  toggleCode: () => { const c=$("#code"); if(c) c.type = c.type==="password" ? "text" : "password"; },
+  endPass: async () => { await LIC.endPass(); toast(t("passOver")); render(); },
   startGame: v => {
     if(!canPlay()) return go("lock");
     NEXT=v;
