@@ -1632,7 +1632,7 @@ function toast(msg){ const d=document.createElement("div"); d.className="toast";
 const LIC = {
   key:null,
   /* Code maître : seule son empreinte (PBKDF2-SHA256) est ici, jamais la phrase. null = désactivé. */
-  MASTER:null,
+  MASTER:{salt:"iMBMTJd-pUHQcfHzDaEtVg",it:300000,hash:"qTxFPWKRUpVV3dB11VhveN9XOuX6HycaiozTn_sgijk"},
   PASS_MS:2*36e5,
   norm(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim(); },
   async isMaster(s){
