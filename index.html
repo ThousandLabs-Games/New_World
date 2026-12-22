@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0b1a">
+<meta name="theme-color" content="#331547">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="New World">
@@ -13,14 +13,14 @@
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-192.png?v=2">
 <style>:root{
-  --bg:#0d0b1a;--bg2:#161330;--card:#1e1a3d;--card2:#272250;--line:#352f66;
-  --txt:#f3f1ff;--mut:#a7a2cc;--pri:#8b5cf6;--pri2:#ec4899;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+  --bg:#331547;--bg2:#41195a;--card:#4c2563;--card2:#5f3078;--line:#7a4590;
+  --txt:#f3f1ff;--mut:#dcc3dc;--pri:#8b5cf6;--pri2:#ec4899;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
   --soft:#38bdf8;--hard:#f59e0b;--spicy:#f97316;--extreme:#ef4444;
   --r:18px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
-body{background:radial-gradient(1200px 600px at 50% -200px,#2a1d5c 0%,var(--bg) 60%) fixed}
+body{background:radial-gradient(1200px 600px at 50% -200px,#a5426f 0%,var(--bg) 60%) fixed}
 #app{max-width:560px;margin:0 auto;padding:16px 16px 90px;min-height:100vh}html.big #app{max-width:820px;min-height:0}
 h1,h2,h3{margin:.2em 0 .5em;line-height:1.15}
 h1{font-size:2rem}h2{font-size:1.45rem}h3{font-size:1.1rem}
@@ -1430,7 +1430,7 @@ BLITZ.africa = {fr:"Afrique & culture", en:"Africa & culture", icon:"[[i:globe]]
 "Marché Sandaga|Sandaga market","Corniche","Wave","Orange Money","Woyofal","Senelec","Tontine","Mariage traditionnel|Traditional wedding","Dot|Bride price","Thé de la paix|Peace tea"
 ]};
 
-const APP = { name:"New World", version:"1.3.3", site:"https://thousandlabs-games.github.io/New_World/", price:"1 000 F", wa:"221711216581", trialDays:7 };
+const APP = { name:"New World", version:"1.4.0", site:"https://thousandlabs-games.github.io/New_World/", price:"1 000 F", wa:"221711216581", trialDays:7, pay:"78 145 66 70", pricePass:"2 000 F", home:"https://thousandlabs-games.github.io/" };
 // Clé publique de vérification des codes (paire propre à New World — la clé privée n'est JAMAIS dans ce fichier)
 const PUBKEY = { kty:"EC", crv:"P-256", x:"gwc78zldjurWjIIEKM5X7RrI_YlO1wu8Ic3v4-JFHHw", y:"xnSzDe_6d_eGuJRO8z5d867LmmE07nNn131pkRen0hA", ext:true };
 const LEVELS = ["soft","hard","spicy","extreme"];
@@ -1441,14 +1441,21 @@ const FOOD_RE = /(\bmang(e|er|é|ez|eant)\b|bouchée|nourri[rst]|aliment|cuillè
 const I = {
 tagline:["Jeux de soirée entre amis","Party games with friends"],
 tod:["Action ou Vérité","Truth or Dare"], todSub:["4 niveaux, cartes spéciales, roue","4 levels, special cards, wheel"],
-intrus:["Incognito","Incognito"], intrusSub:["Démasque les Undercovers et Mr. White","Unmask the Undercovers and Mr. White"],
+intrus:["Incognito","Incognito"], intrusSub:["Démasquez les Undercovers et Mr. White","Unmask the Undercovers and Mr. White"],
 party:["Mode Soirée","Party Mode"], partySub:["Les deux jeux enchaînés, gages pour les perdants","Both games back to back, dares for losers"],
 groups:["Groupes","Groups"], settings:["Réglages","Settings"], rules:["Règles","Rules"], back:["Retour","Back"],
 trialLeft:["Essai gratuit : {n} jour(s) restant(s)","Free trial: {n} day(s) left"], trialHours:["Essai gratuit : moins de 24 h restantes","Free trial: less than 24 h left"],
 activated:["Version complète activée","Full version activated"],
-lockedT:["Ton essai est terminé","Your trial is over"], lockedP:["Débloque New World pour toujours : {price}, paiement unique. Tes groupes et tes cartes sont conservés.","Unlock New World forever: {price}, one-time payment. Your groups and cards are kept."],
-howPay:["1. Envoie {price} par Wave ou Orange Money.\n2. Envoie-nous ton identifiant ci-dessous sur WhatsApp.\n3. Colle le code d'activation reçu.","1. Send {price} via Wave or Orange Money.\n2. Send us your ID below on WhatsApp.\n3. Paste the activation code you receive."],
-yourId:["Ton identifiant","Your ID"], copy:["Copier","Copy"], copied:["Copié !","Copied!"], waBtn:["Écrire sur WhatsApp","Message on WhatsApp"],
+lockedT:["Ton essai est terminé","Your trial is over"], lockedP:["Débloquez New World pour toujours : {price}, paiement unique. Vos groupes et vos cartes sont conservés.","Unlock New World forever: {price}, one-time payment. Your groups and cards are kept."],
+howPay:["1. Envoyez {price} par Wave ou Orange Money au 78 145 66 70.\n2. Envoyez-nous votre identifiant ci-dessous sur WhatsApp.\n3. Collez le code d'activation reçu.","1. Send {price} via Wave or Orange Money to 78 145 66 70.\n2. Send us your ID below on WhatsApp.\n3. Paste the activation code you receive."],
+yourId:["Votre identifiant","Your ID"], copy:["Copier","Copy"], copied:["Copié !","Copied!"], waBtn:["Écrire sur WhatsApp","Message on WhatsApp"],
+shareRes:["Partager le résultat","Share the result"], imgT:["Votre image","Your picture"], imgP:["Appui long sur l'image pour l'enregistrer, puis envoyez-la à vos amis.","Long press the picture to save it, then send it to your friends."],
+linkS:["Partager par lien","Share by link"], linkBig:["Cette série est trop longue pour un lien : partagez le fichier.","This series is too long for a link: share the file instead."], linkBad:["Ce lien de série est incomplet ou abîmé.","This series link is incomplete or damaged."],
+recvT:["On vous envoie une série","Someone sent you a series"], recvP:["« {n} » : {c} éléments pour {g}. Elle sera ajoutée à vos séries perso.","\"{n}\": {c} items for {g}. It will be added to your own series."], recvOk:["Ajouter la série","Add the series"],
+moreT:["Nos autres jeux","Our other games"], moreP:["Showdown, des combats à deux sur un seul téléphone. Full Moon, le loup-garou avec un narrateur dans le téléphone.","Showdown, two-player fights on one phone. Full Moon, werewolf with a narrator in the phone."], moreB:["Voir tous les jeux","See all games"],
+newsT:["Nouveautés de la version 1.4","What's new in version 1.4"], newsP:["• Partagez le résultat d'une partie en image.\n• Envoyez vos séries de cartes, de paires ou de mots par un simple lien.\n• Le numéro de paiement est maintenant affiché dans l'écran Activation.\n• Un Pass ouvre tous les jeux de Thousand Labs Games.","• Share the result of a game as a picture.\n• Send your card, pair or word series with a simple link.\n• The payment number is now shown on the Activation screen.\n• One Pass opens every Thousand Labs Games title."],
+orderT:["Une série écrite pour vous","A series written for you"], orderP:["Anniversaire, mariage, sortie de classe : donnez-nous les prénoms et quelques anecdotes, nous écrivons une série à votre groupe. Vous la recevez par lien.","Birthday, wedding, class trip: give us the names and a few stories, we write a series for your group. You get it by link."], orderB:["Demander une série","Ask for a series"], orderM:["Bonjour, je souhaite une série New World écrite pour mon groupe. Occasion : ","Hello, I would like a New World series written for my group. Occasion: "],
+passT:["Ou le Pass : tous nos jeux, {price}","Or the Pass: all our games, {price}"], passP:["New World, Showdown et Full Moon, à vie, sur ce téléphone. Même numéro de paiement, avec cet identifiant :","New World, Showdown and Full Moon, for life, on this phone. Same payment number, with this ID:"], passB:["Demander le Pass","Ask for the Pass"],
 codeLbl:["Code d'activation","Activation code"], activate:["Activer","Activate"], badCode:["Code invalide pour cet appareil.","Invalid code for this device."], okCode:["Merci ! New World est débloqué ","Thank you! New World is unlocked "],
 passOn:["Accès temporaire : {d} restant(es)","Temporary access: {d} left"], passEnd:["Terminer l'accès","End access"], passOk:["Accès temporaire activé pour 2 heures","Temporary access enabled for 2 hours"], passOver:["Accès temporaire terminé","Temporary access ended"], showCode:["Afficher ou masquer","Show or hide"],
 clockT:["L'heure du téléphone a été reculée : l'essai est terminé.","The phone's clock was moved back: the trial has ended."],
@@ -1456,11 +1463,11 @@ newGroup:["Nouveau groupe","New group"], groupName:["Nom du groupe","Group name"
 name:["Prénom","Name"], gender:["Genre","Gender"], m:["Homme","Man"], f:["Femme","Woman"],
 contact:["Contact physique","Physical contact"], yes:["Oui","Yes"], no:["Non","No"], withWho:["Avec","With"], men:["Hommes","Men"], women:["Femmes","Women"], all:["Tous","Everyone"],
 maxLv:["Niveau max (mode Chacun son niveau)","Max level (Own level mode)"], save:["Enregistrer","Save"], del:["Supprimer","Delete"], edit:["Modifier","Edit"],
-noGroup:["Aucun groupe pour l'instant. Crée ton premier groupe d'amis !","No group yet. Create your first group of friends!"],
-choose:["Choisis un groupe","Choose a group"], quick:["Joueurs rapides (sans enregistrer)","Quick players (not saved)"], minP:["Il faut au moins {n} joueurs.","You need at least {n} players."],
+noGroup:["Aucun groupe pour l'instant. Créez votre premier groupe d'amis !","No group yet. Create your first group of friends!"],
+choose:["Choisissez un groupe","Choose a group"], quick:["Joueurs rapides (sans enregistrer)","Quick players (not saved)"], minP:["Il faut au moins {n} joueurs.","You need at least {n} players."],
 soft:["Fun","Fun"], hard:["Hard","Hard"], spicy:["Spicy","Spicy"], extreme:["Extreme","Extreme"],
 mode:["Mode","Mode"], mClassic:["Classique","Classic"], mRise:["Montée en pression","Rising heat"], mOwn:["Chacun son niveau","Own level"], mDuo:["Duo","Duo"],
-mClassicD:["Tu choisis un ou plusieurs niveaux.","Pick one or more levels."], mRiseD:["Commence en Fun, monte d'un niveau toutes les 10 minutes.","Starts Fun, goes up a level every 10 minutes."], mOwnD:["Chaque joueur a son niveau max (réglé dans son profil).","Each player has their own max level (set in their profile)."], mDuoD:["Pour deux : les cartes visent toujours l'autre.","For two: cards always target the other one."],
+mClassicD:["Vous choisissez un ou plusieurs niveaux.","Pick one or more levels."], mRiseD:["Commence en Fun, monte d'un niveau toutes les 10 minutes.","Starts Fun, goes up a level every 10 minutes."], mOwnD:["Chaque joueur a son niveau max (réglé dans son profil).","Each player has their own max level (set in their profile)."], mDuoD:["Pour deux : les cartes visent toujours l'autre.","For two: cards always target the other one."],
 levels:["Niveaux","Levels"], options:["Options","Options"], specials:["Cartes spéciales (Duel, Vote, Règle…)","Special cards (Duel, Vote, Rule…)"], wheel:["Roue pour désigner le joueur","Wheel to pick the player"], contactCards:["Cartes avec contact physique [[i:hand]]","Physical contact cards [[i:hand]]"], customInc:["Inclure mes cartes perso","Include my custom cards"], mangaS:["Série Manga (One Piece, Naruto, Bleach, Dragon Ball)","Manga series (One Piece, Naruto, Bleach, Dragon Ball)"], mangaD:["200 cartes, sur les quatre niveaux.","200 cards, across all four levels."], mOff:["Désactivée","Off"], mMix:["Mélangée","Mixed in"], mOnly:["Uniquement","Only"], jokers:["Jokers par joueur","Jokers per player"],
 start:["Lancer la partie","Start the game"], myCards:["Mes cartes perso","My custom cards"],
 spin:["Tourner la roue","Spin the wheel"], turnOf:["Au tour de","It's the turn of"], truth:["Vérité","Truth"], dare:["Action","Dare"],
@@ -1476,19 +1483,19 @@ timer:["Minuteur","Timer"], timeUp:["Temps écoulé !","Time's up!"],
 adultT:["Contenu 18+","18+ content"], adultP:["Les niveaux Hard, Spicy et Extreme contiennent des questions et défis osés (relations, contact léger, téléphone et réseaux sociaux). Tous les joueurs doivent avoir 18 ans ou plus. Le joker permet de passer, et la personne visée par une carte contact peut toujours refuser.","Hard, Spicy and Extreme levels contain bold questions and dares (relationships, light contact, phones and social media). All players must be 18 or older. A joker lets you skip, and the person targeted by a contact card can always refuse."], adultOk:["Nous avons tous 18 ans ou plus","We are all 18 or older"], cancel:["Annuler","Cancel"],
 endT:["Fin de la partie","Game over"], awBrave:["Le plus courageux","The bravest"], awJoker:["Le roi du Joker","The Joker king"], awHonest:["Le plus honnête","The most honest"], awStar:["La star de la soirée","The star of the night"],
 statsLine:["{a} actions · {v} vérités · {j} jokers","{a} dares · {v} truths · {j} jokers"], replay:["Rejouer","Play again"], home:["Accueil","Home"],
-customT:["Mes cartes perso","My custom cards"], addCard:["Ajouter la carte","Add the card"], cardText:["Texte de la carte (utilise {p} pour viser un joueur)","Card text (use {p} to target a player)"], type:["Type","Type"], level:["Niveau","Level"], isContact:["Contact physique","Physical contact"], noCustom:["Aucune carte perso.","No custom cards."],
+customT:["Mes cartes perso","My custom cards"], addCard:["Ajouter la carte","Add the card"], cardText:["Texte de la carte (écrivez {p} pour viser un joueur)","Card text (use {p} to target a player)"], type:["Type","Type"], level:["Niveau","Level"], isContact:["Contact physique","Physical contact"], noCustom:["Aucune carte perso.","No custom cards."],
 // Undercover
 nbIntrus:["Nombre d'Undercovers","Number of Undercovers"], mrWhite:["Mr. White (sans mot)","Mr. White (no word)"], themes:["Thèmes","Themes"], packs:["Packs pays","Country packs"],
 roles:["Rôles spéciaux","Special roles"], rolesNb:["Rôles par partie","Roles per game"], debate:["Minuteur de débat","Debate timer"], off:["Non","Off"], gage:["Gage Action ou Vérité pour les perdants","Truth or Dare forfeit for losers"], gageLv:["Niveau des gages","Forfeit level"],
 selAll:["Tout","All"], selNone:["Aucun","None"],
-passTo:["Passe le téléphone à","Pass the phone to"], tapReveal:["Appuie pour voir ton mot","Tap to see your word"], hide:["J'ai vu — cacher","Got it — hide"],
-yourWord:["Ton mot","Your word"], youWhite:["Tu es Mr. White","You are Mr. White"], whiteHelp:["Tu n'as pas de mot. Écoute les indices, bluffe, et devine le mot des autres !","You have no word. Listen to the clues, bluff, and guess the others' word!"],
-yourRole:["Ton rôle secret","Your secret role"], twinIs:["Ton jumeau / ta jumelle : {p}","Your twin: {p}"], guardPick:["Choisis qui tu protèges :","Choose who you protect:"], vendorGot:["Ta capacité pour cette partie : {x}","Your ability for this game: {x}"],
+passTo:["Passez le téléphone à","Pass the phone to"], tapReveal:["Appuyez pour voir votre mot","Tap to see your word"], hide:["J'ai vu — cacher","Got it — hide"],
+yourWord:["Votre mot","Your word"], youWhite:["Vous êtes Mr. White","You are Mr. White"], whiteHelp:["Vous n'avez pas de mot. Écoutez les indices, bluffez, et devinez le mot des autres !","You have no word. Listen to the clues, bluff, and guess the others' word!"],
+yourRole:["Votre rôle secret","Your secret role"], twinIs:["Votre jumeau / jumelle : {p}","Your twin: {p}"], guardPick:["Choisissez qui vous protégez :","Choose who you protect:"], vendorGot:["Votre capacité pour cette partie : {x}","Your ability for this game: {x}"],
 round:["Manche {n} — Tour {t}","Game {n} — Round {t}"], cluesHelp:["Chacun donne UN indice sur son mot, dans l'ordre :","Everyone gives ONE clue about their word, in order:"], firstIs:["Commence : {p}","Starts: {p}"],
 mime:["(mime uniquement)","(mime only)"], apprenti:["[[i:bus]] L'Apprenti choisit qui commence","[[i:bus]] The Apprentice picks who starts"], usePower:["[[i:sparkles]] Utiliser un pouvoir (en secret)","[[i:sparkles]] Use a power (secretly)"], toVote:["Passer au vote","Go to vote"],
-whoAreYou:["Qui es-tu ?","Who are you?"], noPower:["Tu n'as aucun pouvoir à utiliser maintenant.","You have no power to use right now."], pickTarget:["Choisis un joueur :","Choose a player:"],
-same:["{p} a LE MÊME mot que toi.","{p} has THE SAME word as you."], diff:["{p} a un mot DIFFÉRENT du tien.","{p} has a DIFFERENT word from yours."], wordOf:["Le mot de {p} : {w}","{p}'s word: {w}"], noWord:["aucun mot (Mr. White)","no word (Mr. White)"],
-gossip:["[[i:megaphone]] La Commère révèle : {p} est {r} !","[[i:megaphone]] The Gossip reveals: {p} is {r}!"], swapDone:["Échange fait ! Ton nouveau mot : {w}","Swap done! Your new word: {w}"], swapNotice:["{p}, ton mot a changé ! Regarde-le en secret.","{p}, your word has changed! Look at it secretly."],
+whoAreYou:["Qui êtes-vous ?","Who are you?"], noPower:["Vous n'avez aucun pouvoir à utiliser maintenant.","You have no power to use right now."], pickTarget:["Choisissez un joueur :","Choose a player:"],
+same:["{p} a LE MÊME mot que vous.","{p} has THE SAME word as you."], diff:["{p} a un mot DIFFÉRENT du tien.","{p} has a DIFFERENT word from yours."], wordOf:["Le mot de {p} : {w}","{p}'s word: {w}"], noWord:["aucun mot (Mr. White)","no word (Mr. White)"],
+gossip:["[[i:megaphone]] La Commère révèle : {p} est {r} !","[[i:megaphone]] The Gossip reveals: {p} is {r}!"], swapDone:["Échange fait ! Votre nouveau mot : {w}","Swap done! Your new word: {w}"], swapNotice:["{p}, votre mot a changé ! Regardez-le en secret.","{p}, your word has changed! Look at it secretly."],
 voteT:["Vote secret","Secret vote"], voteOf:["Vote de","Vote of"], voteGhost:["[[i:ghost]] Vote du Fantôme","[[i:ghost]] Ghost's vote"], voteHand:["Le groupe a voté à main levée","The group voted by show of hands"], pickElim:["Qui est éliminé ?","Who is eliminated?"],
 tie:["Égalité entre : {l}","Tie between: {l}"], judgeDecides:["[[i:scale]] {p}, en tant que Juge, tranche :","[[i:scale]] {p}, as the Judge, decides:"], revote:["Nouveau vote entre les ex æquo","New vote between tied players"], randomPick:["Égalité persistante : le hasard décide…","Still tied: chance decides…"],
 saved:["[[i:shield]] {p} est protégé(e) par le Garde du corps et reste en jeu !","[[i:shield]] {p} is protected by the Bodyguard and stays in!"], wrestler:["[[i:dumbbell]] {p} est le Lutteur : il/elle encaisse et reste en jeu !","[[i:dumbbell]] {p} is the Wrestler: takes the hit and stays in!"], immune:["[[i:bag]] {p} utilise son immunité du Vendeur de Faritas !","[[i:bag]] {p} uses the Faritas Seller's immunity!"],
@@ -1505,35 +1512,35 @@ madeBy:["Une création Thousand Labs Games","A Thousand Labs Games creation"], w
 rulesTod:["• Entrez les joueurs, choisissez un mode et des niveaux.\n• La roue désigne un joueur : il choisit Action ou Vérité.\n• « Fait » s'il relève le défi, « Joker » pour passer (3 par partie). Sans joker : gage obligatoire (une Action du même niveau, impossible à passer).\n• Les cartes [[i:hand]] ne visent que les joueurs qui acceptent le contact, et la personne visée peut toujours refuser sans pénalité.\n• Niveaux : Fun, Hard, Spicy, Extreme (téléphone, réseaux, vérités sans filtre).\n• Le groupe choisit : un tour sur trois, deux cartes s'affichent et le groupe impose l'une des deux.\n• Option « Nourriture disponible » : désactivez-la pour retirer les cartes où l'on mange ou boit.\n• Pas de répétition : une carte déjà tirée ne revient qu'une fois tout le paquet passé, même d'une partie à l'autre.\n• Cartes spéciales : Duel, Tout le monde, Vote, Règle (3 tours), Inversion.","• Enter players, choose a mode and levels.\n• The wheel picks a player: they choose Truth or Dare.\n• \"Done\" if they do it, \"Joker\" to skip (3 per game). With no jokers left: a mandatory forfeit (a Dare of the same level, no skipping).\n• [[i:hand]] cards only target players who accept contact, and the targeted person can always refuse with no penalty.\n• Levels: Fun, Hard, Spicy, Extreme (phones, social media, unfiltered truths).\n• Group's choice: one turn in three, two cards appear and the group imposes one.\n• \"Food available\" option: turn it off to remove eating or drinking cards.\n• No repeats: a card already drawn only returns once the whole deck has gone by, even across games.\n• Special cards: Duel, Everyone, Vote, Rule (3 turns), Reverse."],
 rulesIntrus:["• Les Civils ont tous le même mot. Les Undercovers ont un mot proche… sans savoir qu'ils sont Undercover. Mr. White n'a aucun mot.\n• Chacun donne UN indice sur son mot, puis on débat et on vote pour éliminer quelqu'un.\n• Mr. White éliminé peut gagner en devinant le mot des Civils.\n• Les Civils gagnent s'ils éliminent tous les Undercovers et Mr. White. Les infiltrés gagnent s'ils tiennent jusqu'à ce qu'il ne reste que 2 joueurs.\n• Les rôles spéciaux ajoutent des pouvoirs secrets : utilise-les avec le bouton [[i:sparkles]].\n• Minuteur par indice (option) : chaque joueur a le même temps pour donner son indice.\n• Les paires ne reviennent pas d'une partie à l'autre. Essayez le thème « Pièges » pour des mots très proches.","• Civilians all share the same word. Undercovers have a close word… without knowing they're Undercovers. Mr. White has no word.\n• Everyone gives ONE clue about their word, then you debate and vote someone out.\n• An eliminated Mr. White can win by guessing the Civilians' word.\n• Civilians win by eliminating all Undercovers and Mr. White. Infiltrators win if they last until only 2 players remain.\n• Special roles add secret powers: use them with the [[i:sparkles]] button.\n• Optional clue timer: each player gets the same time to give their clue.\n• Word pairs don't repeat from one game to the next. Try the \"Traps\" theme for very close words."],
 gotIt:["C'est compris !","Got it!"],
-installT:["Installer l'application","Install the app"], useChrome:["Tu utilises {b} : il ne peut créer qu'un simple raccourci. Pour installer la vraie application, ouvre ce lien dans Chrome.","You're using {b}: it can only create a shortcut. To install the real app, open this link in Chrome."], copyLink:["Copier le lien pour l'ouvrir dans Chrome","Copy the link to open it in Chrome"], linkCopied:["Lien copié : colle-le dans Chrome.","Link copied: paste it in Chrome."], diag:["État","Status"], installBtn:["Télécharger New World","Download New World"], installP:["Installe New World sur ton écran d'accueil : elle s'ouvre comme une vraie appli, en plein écran, même sans Internet.","Install New World on your home screen: it opens like a real app, full screen, even offline."],
+installT:["Installer l'application","Install the app"], useChrome:["Tu utilises {b} : il ne peut créer qu'un simple raccourci. Pour installer la vraie application, ouvre ce lien dans Chrome.","You're using {b}: it can only create a shortcut. To install the real app, open this link in Chrome."], copyLink:["Copier le lien pour l'ouvrir dans Chrome","Copy the link to open it in Chrome"], linkCopied:["Lien copié : colle-le dans Chrome.","Link copied: paste it in Chrome."], diag:["État","Status"], installBtn:["Télécharger New World","Download New World"], installP:["Installez New World sur votre écran d'accueil : elle s'ouvre comme une vraie appli, en plein écran, même sans Internet.","Install New World on your home screen: it opens like a real app, full screen, even offline."],
 howInstall:["Comment installer, pas à pas","How to install, step by step"], installedOk:["New World est installée sur ce téléphone.","New World is installed on this phone."],
-stepsAndroid:["1. Ouvre le lien de New World dans Chrome, avec Internet. Brave, Opera et les autres navigateurs ne créent qu'un simple raccourci.\n2. Touche le menu ⋮ en haut à droite.\n3. Choisis « Installer l'application » (évite « Ajouter à l'écran d'accueil », qui crée un simple raccourci).\n4. Si l'option n'apparaît pas, recharge la page et réessaie après quelques secondes.\n5. Si tu as déjà une icône New World avec le petit logo de Chrome, c'est un simple raccourci : supprime-la, puis installe l'appli.","1. Open the New World link in Chrome, with Internet. Brave, Opera and other browsers only create a shortcut.\n2. Tap the ⋮ menu at the top right.\n3. Choose \"Install app\" (avoid \"Add to Home screen\", which only creates a shortcut).\n4. If the option doesn't appear, reload the page and try again after a few seconds.\n5. If you already have a New World icon with the small Chrome logo, it's only a shortcut: delete it, then install the app."],
-stepsIOS:["1. Ouvre le lien de New World dans Safari.\n2. Touche Partager (le carré avec une flèche).\n3. Choisis « Sur l'écran d'accueil », puis Ajouter.\n4. Ouvre ensuite toujours New World depuis son icône, et active-la depuis là.","1. Open the New World link in Safari.\n2. Tap Share (the square with an arrow).\n3. Choose \"Add to Home Screen\", then Add.\n4. Always open New World from its icon afterwards, and activate it there."],
+stepsAndroid:["1. Ouvrez le lien de New World dans Chrome, avec Internet. Brave, Opera et les autres navigateurs ne créent qu'un simple raccourci.\n2. Touchez le menu ⋮ en haut à droite.\n3. Choisissez « Installer l'application » (évitez « Ajouter à l'écran d'accueil », qui crée un simple raccourci).\n4. Si l'option n'apparaît pas, rechargez la page et réessayez après quelques secondes.\n5. Si vous avez déjà une icône New World avec le petit logo de Chrome, c'est un simple raccourci : supprimez-la, puis installez l'appli.","1. Open the New World link in Chrome, with Internet. Brave, Opera and other browsers only create a shortcut.\n2. Tap the ⋮ menu at the top right.\n3. Choose \"Install app\" (avoid \"Add to Home screen\", which only creates a shortcut).\n4. If the option doesn't appear, reload the page and try again after a few seconds.\n5. If you already have a New World icon with the small Chrome logo, it's only a shortcut: delete it, then install the app."],
+stepsIOS:["1. Ouvrez le lien de New World dans Safari.\n2. Touchez Partager (le carré avec une flèche).\n3. Choisissez « Sur l'écran d'accueil », puis Ajouter.\n4. Ouvrez ensuite toujours New World depuis son icône, et activez-la depuis là.","1. Open the New World link in Safari.\n2. Tap Share (the square with an arrow).\n3. Choose \"Add to Home Screen\", then Add.\n4. Always open New World from its icon afterwards, and activate it there."],
 mySeries:["Mes séries perso","My custom series"], myPacks:["Mes packs de mots","My word packs"], packsT:["Packs de mots perso","Custom word packs"],
 importT:["Importer une série","Import a series"], seriesName:["Nom de la série","Series name"], packName:["Nom du pack","Pack name"],
-importHelpTod:["Une carte par ligne. Commence la ligne par V: pour une Vérité ou A: pour une Action (sinon, le type choisi ci-dessus). Ajoute [contact] pour une carte avec contact, et [fun], [hard], [spicy] ou [extreme] pour changer le niveau.","One card per line. Start the line with T: for a Truth or D: for a Dare (otherwise the type chosen above). Add [contact] for a contact card, and [fun], [hard], [spicy] or [extreme] to change the level."],
+importHelpTod:["Une carte par ligne. Commencez la ligne par V: pour une Vérité ou A: pour une Action (sinon, le type choisi ci-dessus). Ajoutez [contact] pour une carte avec contact, et [fun], [hard], [spicy] ou [extreme] pour changer le niveau.","One card per line. Start the line with T: for a Truth or D: for a Dare (otherwise the type chosen above). Add [contact] for a contact card, and [fun], [hard], [spicy] or [extreme] to change the level."],
 importHelpPack:["Une paire par ligne, les deux mots séparés par / (exemple : Thiéboudienne / Yassa).","One pair per line, the two words separated by / (example: Pizza / Burger)."],
 pickFile:["Choisir un fichier (.txt)","Choose a file (.txt)"], doImport:["Importer","Import"], imported:["{n} élément(s) importé(s)","{n} item(s) imported"], nothing:["Rien à importer : vérifie le format.","Nothing to import: check the format."],
 export:["Exporter","Export"], shareF:["Partager","Share"], defaults:["Par défaut","Defaults"], cards:["cartes","cards"], pairs:["paires","pairs"], newPack:["Nouveau pack","New pack"], mineT:["Mes packs","My packs"], importPack:["Importer un pack","Import a pack"], importCards:["Importer mes cartes","Import my cards"]
 };
 const ROLES = {
-griot:{e:"[[i:drum]]",n:["Le Griot","The Griot"],d:["Une fois par partie, tu sais en secret si un joueur a le même mot que toi.","Once per game, you secretly learn if a player has the same word as you."]},
-juge:{e:"[[i:scale]]",n:["Le Juge","The Judge"],d:["En cas d'égalité au vote, c'est toi qui tranches.","If the vote is tied, you decide."]},
+griot:{e:"[[i:drum]]",n:["Le Griot","The Griot"],d:["Une fois par partie, vous savez en secret si un joueur a le même mot que vous.","Once per game, you secretly learn if a player has the same word as you."]},
+juge:{e:"[[i:scale]]",n:["Le Juge","The Judge"],d:["En cas d'égalité au vote, c'est vous qui tranchez.","If the vote is tied, you decide."]},
 garde:{e:"[[i:shield]]",n:["Le Garde du corps","The Bodyguard"],d:["Tu protèges un joueur en secret : il survit à sa première élimination.","You secretly protect a player: they survive their first elimination."]},
 jumeaux:{e:"[[i:link]]",n:["Les Jumeaux","The Twins"],d:["Vous êtes liés : si l'un est éliminé, l'autre tombe aussi.","You are linked: if one is eliminated, the other falls too."]},
-bouffon:{e:"[[i:smile]]",n:["Le Bouffon","The Jester"],d:["Tu gagnes seul si tu es éliminé au premier vote. Parais suspect… sans en faire trop.","You win alone if you're eliminated in the first vote. Look suspicious… but not too much."]},
-vendeur:{e:"[[i:bag]]",n:["Le Vendeur de Faritas","The Faritas Seller"],d:["À chaque partie, tu reçois une capacité au hasard dans ton stock.","Each game, you get a random ability from your stock."]},
-fantome:{e:"[[i:ghost]]",n:["Le Fantôme","The Ghost"],d:["Une fois éliminé, tu continues de voter en secret.","Once eliminated, you keep voting secretly."]},
-lutteur:{e:"[[i:dumbbell]]",n:["Le Lutteur","The Wrestler"],d:["Tu encaisses le premier vote contre toi sans tomber.","You survive the first vote against you."]},
-apprenti:{e:"[[i:bus]]",n:["L'Apprenti du car rapide","The Car Rapide Apprentice"],d:["À chaque tour, tu décides qui donne son indice en premier.","Each round, you decide who gives the first clue."]},
-commere:{e:"[[i:megaphone]]",n:["La Commère","The Gossip"],d:["Une fois par partie, tu révèles publiquement le camp d'un joueur au hasard.","Once per game, you publicly reveal the side of a random player."]},
+bouffon:{e:"[[i:smile]]",n:["Le Bouffon","The Jester"],d:["Vous gagnez seul si vous êtes éliminé au premier vote. Paraissez suspect… sans en faire trop.","You win alone if you're eliminated in the first vote. Look suspicious… but not too much."]},
+vendeur:{e:"[[i:bag]]",n:["Le Vendeur de Faritas","The Faritas Seller"],d:["À chaque partie, vous recevez une capacité au hasard dans votre stock.","Each game, you get a random ability from your stock."]},
+fantome:{e:"[[i:ghost]]",n:["Le Fantôme","The Ghost"],d:["Une fois éliminé, vous continuez de voter en secret.","Once eliminated, you keep voting secretly."]},
+lutteur:{e:"[[i:dumbbell]]",n:["Le Lutteur","The Wrestler"],d:["Vous encaissez le premier vote contre vous sans tomber.","You survive the first vote against you."]},
+apprenti:{e:"[[i:bus]]",n:["L'Apprenti du car rapide","The Car Rapide Apprentice"],d:["À chaque tour, vous décidez qui donne son indice en premier.","Each round, you decide who gives the first clue."]},
+commere:{e:"[[i:megaphone]]",n:["La Commère","The Gossip"],d:["Une fois par partie, vous révélez publiquement le camp d'un joueur au hasard.","Once per game, you publicly reveal the side of a random player."]},
 driankee:{e:"[[i:gem]]",n:["La Driankée","The Driankée"],d:["Ton vote compte double.","Your vote counts double."]},
-marchand:{e:"[[i:repeat]]",n:["Le Marchand de Sandaga","The Sandaga Merchant"],d:["Une fois par partie, tu échanges ton mot (et ton camp) avec celui d'un autre joueur.","Once per game, you swap your word (and side) with another player."]},
-vengeur:{e:"[[i:flame]]",n:["Le Vengeur","The Avenger"],d:["Quand tu es éliminé, tu emmènes quelqu'un avec toi.","When you're eliminated, you take someone down with you."]},
-muet:{e:"[[i:micoff]]",n:["Le Muet","The Mute"],d:["Tu donnes tes indices uniquement en mimes.","You give your clues by miming only."]},
-detective:{e:"[[i:search]]",n:["Le Détective","The Detective"],d:["Une fois par partie, tu vois en secret le mot d'un joueur.","Once per game, you secretly see a player's word."]}
+marchand:{e:"[[i:repeat]]",n:["Le Marchand de Sandaga","The Sandaga Merchant"],d:["Une fois par partie, vous échangez votre mot (et votre camp) avec celui d'un autre joueur.","Once per game, you swap your word (and side) with another player."]},
+vengeur:{e:"[[i:flame]]",n:["Le Vengeur","The Avenger"],d:["Quand vous êtes éliminé, vous emmenez quelqu'un avec vous.","When you're eliminated, you take someone down with you."]},
+muet:{e:"[[i:micoff]]",n:["Le Muet","The Mute"],d:["Vous donnez vos indices uniquement en mimes.","You give your clues by miming only."]},
+detective:{e:"[[i:search]]",n:["Le Détective","The Detective"],d:["Une fois par partie, vous voyez en secret le mot d'un joueur.","Once per game, you secretly see a player's word."]}
 };
-const VENDOR = { double:["Vote double","Double vote"], immune:["Immunité (survit à une élimination)","Immunity (survives one elimination)"], peek:["Voir le mot d'un joueur (1 fois)","See a player's word (once)"], check:["Savoir si un joueur a ton mot (1 fois)","Learn if a player has your word (once)"] };
+const VENDOR = { double:["Vote double","Double vote"], immune:["Immunité (survit à une élimination)","Immunity (survives one elimination)"], peek:["Voir le mot d'un joueur (1 fois)","See a player's word (once)"], check:["Savoir si un joueur a votre mot (1 fois)","Learn if a player has your word (once)"] };
 
 
 /* ---------- Icônes (SVG au trait) ---------- */
@@ -1666,11 +1673,14 @@ const LIC = {
       return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"}, this.key, sig, new TextEncoder().encode(id));
     }catch(e){ return false; }
   },
+  async devId(){ let d=null; try{ d=localStorage.getItem("tg_dev"); }catch(e){} if(!/^[A-Z2-9]{8}$/.test(d||"")){ const m=document.cookie.match(/(?:^|; )tg_dev=([A-Z2-9]{8})/); d=m?m[1]:this.newId().replace(/^NW-|-/g,""); try{ localStorage.setItem("tg_dev",d); document.cookie="tg_dev="+d+";max-age=315360000;path=/;SameSite=Lax"; }catch(e){} } let h=2166136261, s="", t=d+"|TG"; const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; for(let i=0;i<8;i++){ for(const c of t+i) h=Math.imul(h^c.charCodeAt(0),16777619); h^=h>>>13; s+=a[(h>>>0)%32]; } this.passId="NW-"+s.slice(0,4)+"-"+s.slice(4); return this.passId; },
+  async verifyPass(code){ return this.verify(await this.devId(), String(code||"").replace(/\s+/g,"").replace(/^NWCODE:/i,"")); },
   async init(){
-    let id = await this.read("id"); if(!id || !/^NW-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(id)) id = this.newId();
+    await this.devId(); let id = await this.read("id"); if(!id || !/^NW-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(id)) id = this.newId();
     await this.write("id", id);
     const code = await this.read("code");
     if(code && await this.verify(id, code)){ await this.write("code", code); return {id, active:true}; }
+    let pc=null; try{ pc=localStorage.getItem("tg_c_pass"); }catch(e){} if(pc && await this.verifyPass(pc)) return {id, active:true, all:true};
     const now = Date.now();
     let start = parseInt(await this.read("start"),10); if(!start || start>now+864e5) start = now;
     let seen = parseInt(await this.read("seen"),10) || now;
@@ -1682,7 +1692,7 @@ const LIC = {
     const end = start + APP.trialDays*864e5;
     return {id, active:false, tamper, end, left: end-now, expired: tamper || now>=end, pass: await this.passUntil()};
   },
-  async activate(code){ if(await this.verify(ST.lic.id, code)){ await this.write("code", String(code).replace(/\s+/g,"")); await this.write("pass","0"); ST.lic = {id:ST.lic.id, active:true}; return true; } if(await this.isMaster(code)){ await this.startPass(); return "pass"; } return false; }
+  async activate(code){ if(await this.verify(ST.lic.id, code)){ await this.write("code", String(code).replace(/\s+/g,"")); await this.write("pass","0"); ST.lic = {id:ST.lic.id, active:true}; return true; } if(await this.verifyPass(code)){ const c=String(code).replace(/\s+/g,"").replace(/^NWCODE:/i,""); try{ localStorage.setItem("tg_c_pass",c); }catch(e){} await this.write("pass","0"); ST.lic={id:ST.lic.id, active:true, all:true}; return true; } if(await this.isMaster(code)){ await this.startPass(); return "pass"; } return false; }
 };
 const passLeft = () => (ST.lic && !ST.lic.active && ST.lic.pass) ? Math.max(0, ST.lic.pass - Date.now()) : 0;
 const canPlay = () => ST.lic && (ST.lic.active || passLeft()>0 || !ST.lic.expired);
@@ -1739,7 +1749,7 @@ SCREENS.home = () => {
   <div class="game party" data-a="startGame" data-v="party"><span class="emo">[[i:sparkles]]</span><h2>${t("party")}</h2><p>${t("partySub")}</p></div>
   ${installCard(true)}
   <div class="grid2"><button class="btn ghost" data-a="go" data-v="groups">[[i:users]] ${t("groups")}</button><button class="btn ghost" data-a="go" data-v="settings">[[i:sliders]] ${t("settings")}</button></div>
-  <div class="foot">${t("madeBy")} · <a href="${APP.site}" target="_blank" rel="noopener">${t("website")}</a> · v${APP.version}</div>`;
+  <div class="foot">${t("madeBy")} · <a href="${APP.home}" target="_blank" rel="noopener">${t("moreT")}</a> · v${APP.version}</div>`;
 };
 
 /* ---- Écran d'activation ---- */
@@ -1750,8 +1760,9 @@ SCREENS.lock = () => `${hdr("[[i:unlock]] "+t("activation"))}
   <p>${t("lockedP",{price:APP.price})}</p><p class="mut" style="white-space:pre-line">${t("howPay",{price:APP.price})}</p>
   <label class="lb">${t("yourId")}</label><div class="code" id="lid">${esc(ST.lic.id)}</div>
   <div class="row"><button class="btn sm ghost" data-a="copyId">[[i:copy]] ${t("copy")}</button><a class="btn sm ok" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${APP.wa}?text=${encodeURIComponent((L()?"Hello! I want to unlock New World. My ID: ":"Bonjour ! Je veux débloquer New World. Mon identifiant : ")+ST.lic.id)}">[[i:msg]] ${t("waBtn")}</a></div>
-  <label class="lb">${t("codeLbl")}</label><div class="row"><input id="code" type="password" class="grow" placeholder="${L()?"Paste the code received on WhatsApp":"Colle ici le code reçu sur WhatsApp"}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm ghost" style="width:auto" data-a="toggleCode" aria-label="${t("showCode")}">[[i:eye]]</button></div>
-  <button class="btn pri" data-a="activate">${t("activate")}</button></div>`}`;
+  <label class="lb">${t("codeLbl")}</label><div class="row"><input id="code" type="password" class="grow" placeholder="${L()?"Paste the code received on WhatsApp":"Collez ici le code reçu sur WhatsApp"}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm ghost" style="width:auto" data-a="toggleCode" aria-label="${t("showCode")}">[[i:eye]]</button></div>
+  <button class="btn pri" data-a="activate">${t("activate")}</button></div>
+  <div class="card"><h3>[[i:gift]] ${t("passT",{price:APP.pricePass})}</h3><p>${t("passP")}</p><div class="code">${esc(LIC.passId)}</div><a class="btn ok" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/${APP.wa}?text=${encodeURIComponent((L()?"Hello! I want the Thousand Labs Games Pass ("+APP.pricePass+"). My ID: ":"Bonjour, je souhaite le Pass Thousand Labs Games ("+APP.pricePass+"). Mon identifiant : ")+LIC.passId)}">[[i:msg]] ${t("passB")}</a></div>`}`;
 
 /* ---- Groupes ---- */
 SCREENS.groups = () => `${hdr("[[i:users]] "+t("groups"))}
@@ -1793,8 +1804,11 @@ SCREENS.settings = () => `${hdr("[[i:sliders]] "+t("settings"))}
   ${ST.set.adult?`<button class="btn sm ghost" data-a="adultReset">${t("adultReset")}</button>`:""}</div>
   <div class="card"><h3>[[i:book]] ${t("rules")}</h3><button class="btn ghost" data-a="showRules" data-v="tod">[[i:flame]] ${t("tod")}</button><button class="btn ghost" data-a="showRules" data-v="intrus">[[i:incognito]] ${t("intrus")}</button><button class="btn ghost" data-a="showRules" data-v="blitz">[[i:zap]] ${t("blitz")}</button></div>
   <div class="card"><h3>[[i:folder]] ${t("mySeries")}</h3><button class="btn ghost" data-a="openCustom" data-v="settings">[[i:flame]] ${t("tod")} · ${ST.custom.length} ${t("cards")}</button><button class="btn ghost" data-a="openPacks" data-v="settings">[[i:incognito]] ${t("intrus")} · ${ST.myPacks.length} ${t("myPacks").toLowerCase()}</button><button class="btn ghost" data-a="openBlLists" data-v="settings">[[i:zap]] ${t("blitz")} · ${ST.blLists.length} ${t("blLists").toLowerCase()}</button></div>
+  <div class="card"><h3>[[i:gift]] ${t("orderT")}</h3><p class="mut">${t("orderP")}</p><a class="btn ghost" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/${APP.wa}?text=${encodeURIComponent(t("orderM"))}">[[i:msg]] ${t("orderB")}</a></div>
   <div class="card"><h3>[[i:unlock]] ${t("activation")}</h3><p class="mut small">${t("yourId")} : <b>${esc(ST.lic.id)}</b></p><p>${ST.lic.active?t("activated"):passLeft()>0?t("passOn",{d:fmtLeft(passLeft())}):(ST.lic.expired?t("lockedT"):t("trialLeft",{n:Math.max(0,Math.floor(ST.lic.left/864e5))}))}</p>${ST.lic.active?"":`<button class="btn pri" data-a="go" data-v="lock">${t("activate")}</button>`}</div>
   ${installCard(false)}
+  <div class="card"><h3>[[i:sparkles]] ${t("newsT")}</h3><p class="small" style="white-space:pre-line">${t("newsP")}</p></div>
+  <div class="card"><h3>[[i:globe]] ${t("moreT")}</h3><p class="mut">${t("moreP")}</p><a class="btn ghost" style="text-decoration:none;text-align:center" href="${APP.home}" target="_blank" rel="noopener">${t("moreB")}</a></div>
   <div class="card"><h3>${t("about")}</h3><p><b>New World</b> v${APP.version}<br><span class="mut">${t("madeBy")}</span></p><a class="btn ghost" style="text-decoration:none;text-align:center" href="${APP.site}" target="_blank" rel="noopener">[[i:globe]] ${t("website")}</a></div>`;
 
 /* ---- Cartes perso ---- */
@@ -1815,7 +1829,7 @@ SCREENS.custom = () => { const series={}; ST.custom.forEach((c,i)=>{ const k=c.s
   <textarea id="itext" style="min-height:140px;margin-top:8px" placeholder="${L()?"T: Your worst date?\nD: Dance for 20 seconds [hard]\nD: Hold {p}'s hand [contact]":"V: Ton pire date ?\nA: Danse 20 secondes [hard]\nA: Tiens la main de {p} [contact]"}"></textarea>
   <button class="btn ghost" data-a="pickFile" data-v="itext">[[i:file]] ${t("pickFile")}</button>
   <button class="btn pri" data-a="importCards">[[i:upload]] ${t("doImport")}</button></div>
-  ${Object.keys(series).length?Object.entries(series).map(([name,list])=>`<div class="card"><div class="spread"><h3 style="margin:0">[[i:folder]] ${esc(name)} <span class="mut small">· ${list.length} ${t("cards")}</span></h3><button class="btn sm ghost" data-a="delSeries" data-v="${esc(name)}">[[i:trash]]</button></div>
+  ${Object.keys(series).length?Object.entries(series).map(([name,list])=>`<div class="card"><div class="spread"><h3 style="margin:0" class="grow">[[i:folder]] ${esc(name)} <span class="mut small">· ${list.length} ${t("cards")}</span></h3><button class="btn sm ghost" data-a="linkCards" data-v="${esc(name)}" aria-label="${t("linkS")}">[[i:link]]</button><button class="btn sm ghost" data-a="delSeries" data-v="${esc(name)}">[[i:trash]]</button></div>
     <div class="list">${list.map(([c,i])=>`<div class="it"><div>${lvTag(c.level)} <b>${c.type==="v"?t("truth"):t("dare")}</b>${c.c?" [[i:hand]]":""}<div>${esc(c.text)}</div></div><button class="btn sm bad" data-a="delCustom" data-v="${i}">[[i:x]]</button></div>`).join("")}</div></div>`).join("")
     +`<div class="row"><button class="btn ghost grow" data-a="exportCards">[[i:download]] ${t("export")}</button>${navigator.canShare?`<button class="btn ghost grow" data-a="shareCards">[[i:share]] ${t("shareF")}</button>`:""}</div>`
     :`<p class="mut">${t("noCustom")}</p>`}`; };
@@ -1826,7 +1840,7 @@ SCREENS.packs = () => `${hdr("[[i:folder]] "+t("packsT"), BACKTO)}
   <textarea id="ptext" style="min-height:140px;margin-top:8px" placeholder="Thiéboudienne / Yassa&#10;Car rapide / Ndiaga Ndiaye"></textarea>
   <button class="btn ghost" data-a="pickFile" data-v="ptext">[[i:file]] ${t("pickFile")}</button>
   <button class="btn pri" data-a="importPack">[[i:upload]] ${t("doImport")}</button></div>
-  ${ST.myPacks.map(p=>`<div class="card"><div class="spread"><div><b>[[i:folder]] ${esc(p.name)}</b><div class="mut small">${p.pairs.length} ${t("pairs")}</div></div><div><button class="btn sm ghost" data-a="exportPack" data-v="${p.id}">[[i:download]]</button>${navigator.canShare?`<button class="btn sm ghost" data-a="sharePack" data-v="${p.id}">[[i:share]]</button>`:""}<button class="btn sm bad" data-a="delPack" data-v="${p.id}">[[i:trash]]</button></div></div>
+  ${ST.myPacks.map(p=>`<div class="card"><div class="spread"><div><b>[[i:folder]] ${esc(p.name)}</b><div class="mut small">${p.pairs.length} ${t("pairs")}</div></div><div><button class="btn sm ghost" data-a="linkPack" data-v="${p.id}" aria-label="${t("linkS")}">[[i:link]]</button><button class="btn sm ghost" data-a="exportPack" data-v="${p.id}">[[i:download]]</button>${navigator.canShare?`<button class="btn sm ghost" data-a="sharePack" data-v="${p.id}">[[i:share]]</button>`:""}<button class="btn sm bad" data-a="delPack" data-v="${p.id}">[[i:trash]]</button></div></div>
     <div class="mut small" style="margin-top:8px">${p.pairs.slice(0,6).map(x=>esc(x[0])+" / "+esc(x[1])).join(" · ")}${p.pairs.length>6?" …":""}</div></div>`).join("")}`;
 
 /* ---- Import / export ---- */
@@ -1951,9 +1965,9 @@ function drawWheel(ang){
   const cv=$("#wheel"); if(!cv) return; const x=cv.getContext("2d"), ps=todEligible(), n=ps.length, R=290, C=300;
   x.clearRect(0,0,600,600);
   for(let i=0;i<n;i++){ const a0=ang+i*2*Math.PI/n - Math.PI/2, a1=a0+2*Math.PI/n;
-    x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,a0,a1); x.closePath(); x.fillStyle=WCOL[i%WCOL.length]; x.fill(); x.strokeStyle="#0d0b1a"; x.lineWidth=4; x.stroke();
+    x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,a0,a1); x.closePath(); x.fillStyle=WCOL[i%WCOL.length]; x.fill(); x.strokeStyle="#331547"; x.lineWidth=4; x.stroke();
     x.save(); x.translate(C,C); x.rotate((a0+a1)/2); x.textAlign="right"; x.fillStyle="#fff"; x.font="bold "+(n>8?28:36)+"px system-ui"; x.fillText(ps[i].name.slice(0,12), R-24, 12); x.restore(); }
-  x.beginPath(); x.arc(C,C,38,0,2*Math.PI); x.fillStyle="#0d0b1a"; x.fill(); x.fillStyle="#fff"; x.font="bold 30px system-ui"; x.textAlign="center"; x.fillText("NW",C,C+10);
+  x.beginPath(); x.arc(C,C,38,0,2*Math.PI); x.fillStyle="#331547"; x.fill(); x.fillStyle="#fff"; x.font="bold 30px system-ui"; x.textAlign="center"; x.fillText("NW",C,C+10);
 }
 function todSpin(){
   const T=ST.tod, ps=todEligible();
@@ -1985,6 +1999,7 @@ SCREENS.todEnd = () => {
   return `<div class="center"><div class="logo" style="font-size:2rem">${t("endT")}</div></div>
   ${aw.map(([e,l,p])=>`<div class="title-award"><span class="e">${e}</span><div><div class="mut small">${l}</div><b style="font-size:1.2rem">${esc(p.name)}</b></div></div>`).join("")}
   <div class="card"><table class="score">${ps.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="mut small">${t("statsLine",{a:s[p.id].a,v:s[p.id].v,j:s[p.id].j})}</td></tr>`).join("")}</table></div>
+  <button class="btn ghost" data-a="shareRes" data-v="tod">[[i:share]] ${t("shareRes")}</button>
   <div class="foot">New World · ${t("madeBy")}</div>
   <button class="btn pri" data-a="todStart">${t("replay")}</button><button class="btn ghost" data-a="go" data-v="home">${t("home")}</button>`;
 };
@@ -2188,6 +2203,7 @@ SCREENS.inEnd = () => { const g=G(), e=END;
   <div class="card"><h3>[[i:trophy]] ${t("scores")}</h3><table class="score">${ST.players.slice().sort((a,b)=>(g.scores[b.id]||0)-(g.scores[a.id]||0)).map(p=>`<tr><td>${esc(p.name)}</td><td style="text-align:right"><b>${g.scores[p.id]||0}</b></td></tr>`).join("")}</table></div>
   ${(ST.inCfg.gage||ST.party)&&e.losers.length?`<button class="btn warn" data-a="inGages">[[i:flame]] ${t("gages")}</button>`:""}
   ${ST.party?`<button class="btn pri" data-a="partyTod">[[i:spin]] ${t("partyNext")}</button>`:`<button class="btn pri" data-a="inStart">${t("newRound")}</button>`}
+  <button class="btn ghost" data-a="shareRes" data-v="in">[[i:share]] ${t("shareRes")}</button>
   <button class="btn ghost" data-a="go" data-v="home">${t("home")}</button>`; };
 let GAGE=null; // {list:[ids], i, card}
 SCREENS.inGage = () => { const p=ST.players.find(x=>x.id===GAGE.list[GAGE.i]);
@@ -2219,29 +2235,29 @@ SCREENS.partySetup = () => `${hdr(" "+t("party"),"home")}<p class="mut small">[[
 
 /* =================== BLITZ (jeu de mots en équipes, contre la montre) =================== */
 Object.assign(I, {
-blitz:["Blitz","Blitz"], blitzSub:["Fais deviner un max de mots à ton équipe avant la fin du chrono","Get your team to guess as many words as possible before time runs out"],
+blitz:["Blitz","Blitz"], blitzSub:["Faites deviner un maximum de mots à votre équipe avant la fin du chrono","Get your team to guess as many words as possible before time runs out"],
 blMode:["Mode de jeu","Game mode"], blTeams:["Équipes","Teams"], blSolo:["Chacun pour soi","Every player for themselves"],
 blTeamsD:["Une équipe fait deviner ses propres coéquipiers. Il faut au moins 4 joueurs.","Each team guesses its own teammate's words. At least 4 players."],
 blSoloD:["Tout le monde devine. Celui qui trouve et celui qui fait deviner marquent chacun 1 point.","Everyone guesses. The finder and the speaker each score 1 point."],
 blNeed4:["Le mode Équipes demande au moins 4 joueurs : on joue en Chacun pour soi.","Teams mode needs at least 4 players: playing Every player for themselves."],
-blNbTeams:["Nombre d'équipes","Number of teams"], blShuffle:["Mélanger les équipes","Shuffle the teams"], blTapMove:["Touche un joueur pour le changer d'équipe.","Tap a player to move them to another team."],
+blNbTeams:["Nombre d'équipes","Number of teams"], blShuffle:["Mélanger les équipes","Shuffle the teams"], blTapMove:["Touchez un joueur pour le changer d'équipe.","Tap a player to move them to another team."],
 blTeamSmall:["Chaque équipe doit avoir au moins 2 joueurs.","Each team needs at least 2 players."],
-blTime:["Durée d'un tour","Turn length"], blNb:["Nombre de mots","Number of words"], blRounds:["Manches","Rounds"], blRoundsMin:["Garde au moins une manche.","Keep at least one round."],
+blTime:["Durée d'un tour","Turn length"], blNb:["Nombre de mots","Number of words"], blRounds:["Manches","Rounds"], blRoundsMin:["Gardez au moins une manche.","Keep at least one round."],
 blAvail:["{n} mots disponibles avec ces choix","{n} words available with these choices"],
 blOwn:["Mots des joueurs","Players' words"], blOwnD:["Avant la partie, chacun écrit en secret quelques mots à faire deviner.","Before the game, everyone secretly writes a few words to guess."], blPer:["{n} par joueur","{n} per player"],
 blPassPen:["−1 point quand on passe un mot","−1 point when you skip a word"], blLists:["Mes listes de mots","My word lists"], blImport:["Importer une liste","Import a list"],
 blImportHelp:["Un mot ou une expression par ligne (exemple : Thiéboudienne). Tu peux aussi les séparer par des virgules.","One word or phrase per line (example: Pizza). You can also separate them with commas."],
 blListName:["Nom de la liste","List name"], words:["mots","words"], blThemes:["Thèmes","Themes"], blThemesB:["Spécial Blitz","Blitz specials"],
 r0:["Décrire","Describe"], r1:["Un seul mot","One word"], r2:["Mime","Mime"],
-r0D:["Décris le mot avec autant de mots que tu veux, sans le dire, sans sa traduction ni un mot de la même famille. Pas de « ça commence par… ».","Describe the word with as many words as you like, without saying it, translating it or using a word from the same family. No \"it starts with…\"."],
+r0D:["Décrivez le mot avec autant de mots que vous voulez, sans le dire, sans sa traduction ni un mot de la même famille. Pas de « ça commence par… ».","Describe the word with as many words as you like, without saying it, translating it or using a word from the same family. No \"it starts with…\"."],
 r1D:["Un seul mot pour faire deviner ! Ton équipe n'a droit qu'à une seule proposition par mot. Les mots sont les mêmes qu'avant : souvenez-vous-en.","Just one word to give a hint! Your team gets only one guess per word. The words are the same as before: remember them."],
 r2D:["Aucun son, aucun mot : uniquement des gestes et des mimes. Les bruitages sont interdits.","No sound, no words: only gestures and mime. Sound effects are not allowed."],
 blRoundN:["Manche {n} sur {m}","Round {n} of {m}"], blSameWords:["Les mêmes {n} mots reviennent à chaque manche.","The same {n} words come back every round."],
 blStartRound:["Commencer la manche","Start the round"], blTurnOf:["fait deviner","gives the clues"], blGuessers:["Devinent : {l}","Guessing: {l}"], blEveryone:["Tout le monde devine !","Everyone guesses!"],
-blPassPhone:["Passe le téléphone à","Pass the phone to"], blGo:["C'est parti !","Let's go!"], blLeft:["{n} mot(s) restant(s)","{n} word(s) left"],
+blPassPhone:["Passez le téléphone à","Pass the phone to"], blGo:["C'est parti !","Let's go!"], blLeft:["{n} mot(s) restant(s)","{n} word(s) left"],
 blFound:["Trouvé","Got it"], blPass:["Passer","Skip"], blWhoFound:["Qui a trouvé ?","Who got it?"], blPause:["Pause","Pause"], blResume:["Reprendre","Resume"], blPaused:["Partie en pause","Game paused"],
 blTimeUp:["Temps écoulé !","Time's up!"], blEmpty:["Plus de mots dans cette manche !","No more words in this round!"],
-blCheck:["Touche un mot pour l'annuler s'il y a eu une faute.","Tap a word to cancel it if a rule was broken."], blNone:["Aucun mot trouvé ce tour-ci.","No words found this turn."],
+blCheck:["Touchez un mot pour l'annuler s'il y a eu une faute.","Tap a word to cancel it if a rule was broken."], blNone:["Aucun mot trouvé ce tour-ci.","No words found this turn."],
 blPassesN:["{n} mot(s) passé(s)","{n} word(s) skipped"], blTurnPts:["Points de ce tour : {n}","Points this turn: {n}"], blValidate:["Valider","Confirm"],
 blCarry:["Il restait {n} s : {p} les garde pour commencer la manche suivante !","{n} s were left: {p} keeps them to start the next round!"],
 blRoundEnd:["Fin de la manche {n}","End of round {n}"], blNextRound:["Manche suivante : {r}","Next round: {r}"], blFinal:["Voir le classement final","See the final ranking"],
@@ -2311,7 +2327,7 @@ SCREENS.blLists = () => `${hdr("[[i:folder]] "+t("blLists"), BACKTO)}
   <textarea id="ltext" style="min-height:140px;margin-top:8px" placeholder="Thiéboudienne&#10;Sadio Mané&#10;${L()?"Brushing your teeth":"Se brosser les dents"}"></textarea>
   <button class="btn ghost" data-a="pickFile" data-v="ltext">[[i:file]] ${t("pickFile")}</button>
   <button class="btn pri" data-a="blImport">[[i:upload]] ${t("doImport")}</button></div>
-  ${ST.blLists.map(l=>`<div class="card"><div class="spread"><div><b>[[i:folder]] ${esc(l.name)}</b><div class="mut small">${l.words.length} ${t("words")}</div></div><div><button class="btn sm ghost" data-a="blExport" data-v="${l.id}">[[i:download]]</button>${navigator.canShare?`<button class="btn sm ghost" data-a="blShare" data-v="${l.id}">[[i:share]]</button>`:""}<button class="btn sm bad" data-a="blDelList" data-v="${l.id}">[[i:trash]]</button></div></div>
+  ${ST.blLists.map(l=>`<div class="card"><div class="spread"><div><b>[[i:folder]] ${esc(l.name)}</b><div class="mut small">${l.words.length} ${t("words")}</div></div><div><button class="btn sm ghost" data-a="linkList" data-v="${l.id}" aria-label="${t("linkS")}">[[i:link]]</button><button class="btn sm ghost" data-a="blExport" data-v="${l.id}">[[i:download]]</button>${navigator.canShare?`<button class="btn sm ghost" data-a="blShare" data-v="${l.id}">[[i:share]]</button>`:""}<button class="btn sm bad" data-a="blDelList" data-v="${l.id}">[[i:trash]]</button></div></div>
     <div class="mut small" style="margin-top:8px">${l.words.slice(0,10).map(esc).join(" · ")}${l.words.length>10?" …":""}</div></div>`).join("")}`;
 function parseWords(txt){ const seen={}, out=[]; String(txt).split(/\r?\n/).forEach(line=>{ const l=line.trim(); if(!l||l.startsWith("#")) return; l.split(/\s*[,;\t]\s*/).forEach(w=>{ w=w.trim().slice(0,50); const k=norm(w); if(k && !seen[k]){ seen[k]=1; out.push(w); } }); }); return out; }
 const listToText = l => "# New World — Blitz : "+l.name+"\n"+l.words.join("\n")+"\n";
@@ -2438,8 +2454,53 @@ SCREENS.blEnd = () => { const rows=blRanking(), top=rows[0].total, win=rows.filt
   ${sp||BG.best.id||gs?`<div class="card">${sp?aw("megaphone",t("blAwSpeaker"),blPname(sp.id),t("blAwSpeakerD",{n:sp.n})):""}${BG.best.id?aw("zap",t("blAwTurn"),blPname(BG.best.id),t("blAwTurnD",{n:BG.best.n})):""}${gs?aw("search",t("blAwGuess"),blPname(gs.id),t("blAwGuessD",{n:gs.n})):""}</div>`:""}
   ${ST.blCfg.gage&&blLosers().length?`<button class="btn warn" data-a="blGages">[[i:flame]] ${t("gages")}</button>`:""}
   <button class="btn pri" data-a="blRematch">[[i:repeat]] ${t("blRematch")}</button>
+  <button class="btn ghost" data-a="shareRes" data-v="bl">[[i:share]] ${t("shareRes")}</button>
   <button class="btn ghost" data-a="go" data-v="blSetup">[[i:sliders]] ${t("blChange")}</button>
   <button class="btn ghost" data-a="go" data-v="home">${t("home")}</button>`; };
+
+/* =================== PARTAGE =================== */
+/* Lien de série : la série entière est dans le lien (compressée), rien n'est envoyé à un serveur. */
+const SERIE_MAX=200000;
+const b64uEnc = u => { let s=""; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+async function serieLink(kind, name, text){
+  const raw=new TextEncoder().encode(JSON.stringify([kind, name, text])); let p="u"+b64uEnc(raw);
+  try{ if(self.CompressionStream){ const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); if(z.length<raw.length) p="z"+b64uEnc(z); } }catch(e){}
+  return APP.site+"#serie="+p;
+}
+async function serieRead(hash){
+  const m=/^#serie=([uz])([A-Za-z0-9_-]+)$/.exec(hash||""); if(!m || m[2].length>SERIE_MAX) return null;
+  try{ let u=LIC.b64u(m[2]);
+    if(m[1]==="z"){ const rd=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(), parts=[]; let n=0; for(;;){ const {done,value}=await rd.read(); if(done) break; n+=value.length; if(n>SERIE_MAX){ rd.cancel(); return null; } parts.push(value); } u=new Uint8Array(n); let o=0; parts.forEach(x=>{ u.set(x,o); o+=x.length; }); }
+    const [kind,name,text]=JSON.parse(new TextDecoder().decode(u)); if(!["c","p","b"].includes(kind)||typeof name!=="string"||typeof text!=="string") return null;
+    const items = kind==="c"?parseCards(text,"a","soft"):kind==="p"?parsePairs(text):parseWords(text); return items.length?{kind, name:name.slice(0,40)||"Série", items}:null;
+  }catch(e){ return null; }
+}
+async function serieShare(kind, name, text){ const l=await serieLink(kind,name,text); if(l.length>7000){ beep("bad"); return toast(t("linkBig")); }
+  try{ if(navigator.share){ await navigator.share({title:"New World", text:"New World : "+name, url:l}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(l); toast(t("copied")); }catch(e){ modal(`<h2>${t("linkS")}</h2><textarea readonly style="min-height:150px">${esc(l)}</textarea><button class="btn ghost" data-a="closeModal">OK</button>`); } }
+let RECV=null;
+async function serieCheck(){ if(!/^#serie=/.test(location.hash)) return; const s=await serieRead(location.hash); try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  if(!s) return toast(t("linkBad")); RECV=s; const g=t(s.kind==="c"?"tod":s.kind==="p"?"intrus":"blitz");
+  modal(`<h2>[[i:gift]] ${t("recvT")}</h2><p>${esc(t("recvP",{c:s.items.length,g,n:s.name}))}</p><button class="btn pri" data-a="recvOk">${t("recvOk")}</button><button class="btn ghost" data-a="closeModal">${t("cancel")}</button>`); }
+addEventListener("hashchange", ()=>{ if(ST.lic) serieCheck(); });
+/* Image de résultat, dessinée sur le téléphone */
+function resLines(game){
+  if(game==="tod"){ const s=ST.tod.stats; return {g:t("tod"), title:t("endT"), rows:ST.players.map(p=>[p.name, s[p.id].a+s[p.id].v]).sort((a,b)=>b[1]-a[1])}; }
+  if(game==="in"){ const g=G(), e=END; return {g:t("intrus"), title:plain(e.win==="civ"?t("winCiv"):e.win==="intr"?t("winIntrus"):e.win==="white"?t("winWhite"):t("winJester",{p:e.jester})).trim(), rows:ST.players.map(p=>[p.name, g.scores[p.id]||0]).sort((a,b)=>b[1]-a[1])}; }
+  const r=blRanking(), w=r.filter(x=>x.total===r[0].total); return {g:t("blitz"), title:plain(w.length>1?t("blTieW",{w:w.map(x=>x.name).join(" & ")}):t("blWinner",{w:w[0].name})).trim(), rows:r.map(x=>[x.name,x.total])};
+}
+async function shareRes(game){
+  const d=resLines(game), c=document.createElement("canvas"); c.width=1080; c.height=1350; const x=c.getContext("2d"), F="system-ui,-apple-system,Roboto,sans-serif";
+  x.fillStyle="#331547"; x.fillRect(0,0,1080,1350); x.fillStyle={tod:"#a21caf",in:"#2563eb",bl:"#c2410c"}[game]; x.fillRect(0,0,1080,520);
+  const fit=(s,y,k,col,w)=>{ do{ x.font="900 "+k+"px "+F; k-=4; }while(x.measureText(s).width>(w||940)&&k>30); x.fillStyle=col; x.fillText(s,70,y); };
+  fit("New World",130,64,"#fff"); fit(d.g,195,44,"rgba(255,255,255,.85)");
+  const words=d.title.split(" "); let lines=[""], k=112; x.font="900 "+k+"px "+F; words.forEach(w=>{ const l=lines[lines.length-1]; if(l && x.measureText(l+" "+w).width>940) lines.push(w); else lines[lines.length-1]=l?l+" "+w:w; }); lines.slice(0,2).forEach((l,i)=>fit(l,340+i*118,k,"#fff"));
+  const n=Math.min(d.rows.length,7), h=94; d.rows.slice(0,n).forEach((r,i)=>{ const y=610+i*h; x.fillStyle=i?"#4c2563":"#fbbf24"; x.beginPath(); x.roundRect(60,y-60,960,80,18); x.fill(); fit(String(r[0]),y-5,44,i?"#f3f1ff":"#1b1300",700); x.textAlign="right"; x.font="900 46px "+F; x.fillText(String(r[1]),985,y-5); x.textAlign="left"; });
+  x.font="600 38px "+F; x.fillStyle="#dcc3dc"; x.fillText("thousandlabs-games.github.io",70,1300);
+  const txt="New World, "+d.g+" : "+d.title+". "+APP.site, blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  try{ const f=new File([blob],"new-world.png",{type:"image/png"}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:txt}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  modal(`<h2>${t("imgT")}</h2><img src="${c.toDataURL("image/png")}" alt="" style="width:100%;max-height:55vh;object-fit:contain;border-radius:12px"><p class="mut">${t("imgP")}</p><button class="btn ghost" data-a="closeModal">OK</button>`);
+}
 
 /* =================== ACTIONS =================== */
 const ACT = {
@@ -2511,6 +2572,15 @@ const ACT = {
   pickFile: v => pickFile(v),
   importCards: () => { const list=parseCards($("#itext").value, CC.type, CC.level); if(!list.length){ beep("bad"); return toast(t("nothing")); } const sn=($("#sname").value.trim()||(L()?"Imported series":"Série importée")).slice(0,40); list.forEach(c=>{ c.s=sn; ST.custom.push(c); }); lsSet("custom",ST.custom); ST.todCfg.custom=true; lsSet("todCfg",ST.todCfg); beep("ok"); toast(t("imported",{n:list.length})); render(); },
   delSeries: v => { ST.custom=ST.custom.filter(c=>(c.s||t("myCards"))!==v); lsSet("custom",ST.custom); render(); },
+  shareRes: v => shareRes(v),
+  linkCards: v => serieShare("c", v, cardsToText(ST.custom.filter(c=>(c.s||t("myCards"))===v))),
+  linkPack: v => { const p=ST.myPacks.find(x=>x.id===v); serieShare("p", p.name, packToText(p)); },
+  linkList: v => { const l=ST.blLists.find(x=>x.id===v); serieShare("b", l.name, listToText(l)); },
+  recvOk: () => { const s=RECV; closeModal(); if(!s) return; const id=uid();
+    if(s.kind==="c"){ s.items.forEach(c=>{ c.s=s.name; ST.custom.push(c); }); lsSet("custom",ST.custom); ST.todCfg.custom=true; lsSet("todCfg",ST.todCfg); BACKTO="home"; go("custom"); }
+    else if(s.kind==="p"){ ST.myPacks.push({id,name:s.name,pairs:s.items}); lsSet("packs",ST.myPacks); ST.inCfg.mine=(ST.inCfg.mine||[]).concat(id); lsSet("inCfg",ST.inCfg); BACKTO="home"; go("packs"); }
+    else { ST.blLists.push({id,name:s.name,words:s.items}); lsSet("blLists",ST.blLists); ST.blCfg.mine=(ST.blCfg.mine||[]).concat(id); blSave(); BACKTO="home"; go("blLists"); }
+    beep("ok"); toast(t("imported",{n:s.items.length})); RECV=null; },
   exportCards: () => download(fileName(L()?"cards":"cartes"), cardsToText(ST.custom)),
   shareCards: () => shareText(fileName(L()?"cards":"cartes"), cardsToText(ST.custom)),
   importPack: () => { const pairs=parsePairs($("#ptext").value); if(!pairs.length){ beep("bad"); return toast(t("nothing")); } const name=($("#pname").value.trim()||(L()?"My pack":"Mon pack")+" "+(ST.myPacks.length+1)).slice(0,40); const id=uid(); ST.myPacks.push({id,name,pairs}); lsSet("packs",ST.myPacks); ST.inCfg.mine=(ST.inCfg.mine||[]).concat(id); lsSet("inCfg",ST.inCfg); beep("ok"); toast(t("imported",{n:pairs.length})); render(); },
@@ -2652,7 +2722,7 @@ document.addEventListener("input", e => {
   document.documentElement.lang = ST.set.lang;
   $("#app").innerHTML = `<div class="center" style="margin-top:40vh"><div class="logo">New World</div></div>`;
   ST.lic = await LIC.init();
-  render();
+  render(); serieCheck();
   if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{});
 })();
 </script>
