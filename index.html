@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="New World">
-<meta name="description" content="New World — jeux de soirée : Action ou Vérité, Incognito et Blitz. Par Thousand Labs Games.">
+<meta name="description" content="New World — jeux de soirée : Action ou Vérité, Incognito, Blitz, Showdown et Full Moon. Par Thousand Labs Games.">
 <title>New World — Thousand Labs Games</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png?v=2">
@@ -44,6 +44,11 @@ p{line-height:1.5}
 .game.tod{background:linear-gradient(135deg,#7c3aed,#db2777)}
 .game.intrus{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
 .game.party{background:linear-gradient(135deg,#f97316,#e11d48)}
+.game.sd{background:linear-gradient(135deg,#b8323f,#e8843a)}.game.fm{background:linear-gradient(135deg,#3b3a9c,#7d4bb8)}
+.game.ext{display:flex;gap:14px;align-items:center}.game.ext img{width:64px;height:64px;border-radius:16px;flex:none}.game.ext .chip{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(20,6,32,.42);font-size:.82rem;font-weight:700}
+.sect{margin:26px 0 0;font-size:1.1rem}
+#hub{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#hub iframe{flex:1;width:100%;border:0;display:block;min-height:0}#hub .wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;pointer-events:none}
 .game .emo{position:absolute;right:14px;top:10px;font-size:3rem;opacity:.9}
 .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin:4px 4px 4px 0;cursor:pointer;font-size:.95rem;user-select:none}
 .pill.on{background:linear-gradient(135deg,var(--pri),var(--pri2));border-color:transparent;font-weight:700}
@@ -1430,7 +1435,7 @@ BLITZ.africa = {fr:"Afrique & culture", en:"Africa & culture", icon:"[[i:globe]]
 "Marché Sandaga|Sandaga market","Corniche","Wave","Orange Money","Woyofal","Senelec","Tontine","Mariage traditionnel|Traditional wedding","Dot|Bride price","Thé de la paix|Peace tea"
 ]};
 
-const APP = { name:"New World", version:"1.4.0", site:"https://thousandlabs-games.github.io/New_World/", price:"1 000 F", wa:"221711216581", trialDays:7, pay:"78 145 66 70", pricePass:"2 000 F", home:"https://thousandlabs-games.github.io/" };
+const APP = { name:"New World", version:"1.5.0", site:"https://thousandlabs-games.github.io/New_World/", price:"1 000 F", wa:"221711216581", trialDays:7, pay:"78 145 66 70", pricePass:"2 000 F", home:"https://thousandlabs-games.github.io/" };
 // Clé publique de vérification des codes (paire propre à New World — la clé privée n'est JAMAIS dans ce fichier)
 const PUBKEY = { kty:"EC", crv:"P-256", x:"gwc78zldjurWjIIEKM5X7RrI_YlO1wu8Ic3v4-JFHHw", y:"xnSzDe_6d_eGuJRO8z5d867LmmE07nNn131pkRen0hA", ext:true };
 const LEVELS = ["soft","hard","spicy","extreme"];
@@ -1452,9 +1457,11 @@ yourId:["Votre identifiant","Your ID"], copy:["Copier","Copy"], copied:["Copié 
 shareRes:["Partager le résultat","Share the result"], imgT:["Votre image","Your picture"], imgP:["Appui long sur l'image pour l'enregistrer, puis envoyez-la à vos amis.","Long press the picture to save it, then send it to your friends."],
 linkS:["Partager par lien","Share by link"], linkBig:["Cette série est trop longue pour un lien : partagez le fichier.","This series is too long for a link: share the file instead."], linkBad:["Ce lien de série est incomplet ou abîmé.","This series link is incomplete or damaged."],
 recvT:["On vous envoie une série","Someone sent you a series"], recvP:["« {n} » : {c} éléments pour {g}. Elle sera ajoutée à vos séries perso.","\"{n}\": {c} items for {g}. It will be added to your own series."], recvOk:["Ajouter la série","Add the series"],
-moreT:["Nos autres jeux","Our other games"], moreP:["Showdown, des combats à deux sur un seul téléphone. Full Moon, le loup-garou avec un narrateur dans le téléphone.","Showdown, two-player fights on one phone. Full Moon, werewolf with a narrator in the phone."], moreB:["Voir tous les jeux","See all games"],
-newsT:["Nouveautés de la version 1.4","What's new in version 1.4"], newsP:["• Partagez le résultat d'une partie en image.\n• Envoyez vos séries de cartes, de paires ou de mots par un simple lien.\n• Le numéro de paiement est maintenant affiché dans l'écran Activation.\n• Un Pass ouvre tous les jeux de Thousand Labs Games.","• Share the result of a game as a picture.\n• Send your card, pair or word series with a simple link.\n• The payment number is now shown on the Activation screen.\n• One Pass opens every Thousand Labs Games title."],
-orderT:["Une série écrite pour vous","A series written for you"], orderP:["Anniversaire, mariage, sortie de classe : donnez-nous les prénoms et quelques anecdotes, nous écrivons une série à votre groupe. Vous la recevez par lien.","Birthday, wedding, class trip: give us the names and a few stories, we write a series for your group. You get it by link."], orderB:["Demander une série","Ask for a series"], orderM:["Bonjour, je souhaite une série New World écrite pour mon groupe. Occasion : ","Hello, I would like a New World series written for my group. Occasion: "],
+moreT:["Le site des jeux","The games website"], moreP:["Tous nos jeux sont maintenant ici, sur l'accueil de New World. Le site présente chacun d'eux.","All our games are now here, on the New World home screen. The website presents each of them."], moreB:["Ouvrir le site","Open the website"],
+hubT:["Autres jeux","More games"], sdSub:["Combats à deux sur un seul téléphone","Two-player fights on one phone (in French)"], fmSub:["Le loup-garou, de 5 à 18 joueurs","Werewolf, 5 to 18 players (in French)"],
+hubNew:["7 jours d'essai gratuit","7-day free trial"], hubLeft:["Essai : {n} jour(s) restant(s)","Trial: {n} day(s) left"], hubLast:["Essai : dernier jour","Trial: last day"], hubEnd:["Essai terminé, à débloquer","Trial over, unlock it"], hubOk:["Débloqué","Unlocked"],
+hubNet:["Connectez-vous à Internet une première fois pour charger ce jeu.","Connect to the Internet once to load this game."], hubWait:["Chargement…","Loading…"], hubQuitT:["Quitter {g} ?","Leave {g}?"], hubQuitP:["La partie en cours peut être perdue.","The current game may be lost."], hubStay:["Rester","Stay"], hubQuit:["Revenir à tous les jeux","Back to all games"],
+newsT:["Nouveautés de la version 1.5","What's new in version 1.5"], newsP:["• Tous nos jeux dans une seule appli : Showdown et Full Moon s'ouvrent depuis l'accueil, sans rien installer de plus.\n• Chaque jeu garde son essai de 7 jours et son code. Le Pass les ouvre tous.\n• Les prochains jeux arriveront ici par simple mise à jour.\n• Ouvrez l'appli une fois avec Internet : les jeux marchent ensuite hors ligne.","• All our games in one app: Showdown and Full Moon open from the home screen, nothing more to install.\n• Each game keeps its 7-day trial and its own code. The Pass opens them all.\n• Future games will arrive here with a simple update.\n• Open the app once online: the games then work offline."], orderT:["Une série écrite pour vous","A series written for you"], orderP:["Anniversaire, mariage, sortie de classe : donnez-nous les prénoms et quelques anecdotes, nous écrivons une série à votre groupe. Vous la recevez par lien.","Birthday, wedding, class trip: give us the names and a few stories, we write a series for your group. You get it by link."], orderB:["Demander une série","Ask for a series"], orderM:["Bonjour, je souhaite une série New World écrite pour mon groupe. Occasion : ","Hello, I would like a New World series written for my group. Occasion: "],
 passT:["Ou le Pass : tous nos jeux, {price}","Or the Pass: all our games, {price}"], passP:["New World, Showdown et Full Moon, à vie, sur ce téléphone. Même numéro de paiement, avec cet identifiant :","New World, Showdown and Full Moon, for life, on this phone. Same payment number, with this ID:"], passB:["Demander le Pass","Ask for the Pass"],
 codeLbl:["Code d'activation","Activation code"], activate:["Activer","Activate"], badCode:["Code invalide pour cet appareil.","Invalid code for this device."], okCode:["Merci ! New World est débloqué ","Thank you! New World is unlocked "],
 passOn:["Accès temporaire : {d} restant(es)","Temporary access: {d} left"], passEnd:["Terminer l'accès","End access"], passOk:["Accès temporaire activé pour 2 heures","Temporary access enabled for 2 hours"], passOver:["Accès temporaire terminé","Temporary access ended"], showCode:["Afficher ou masquer","Show or hide"],
@@ -1735,6 +1742,48 @@ function rulesModal(game){ const R={tod:["flame","tod","rulesTod"],intrus:["inco
 function adultGate(then){ if(ST.set.adult) return then(); PENDING = then; modal(`<h2>[[i:alert]] ${t("adultT")}</h2><p>${t("adultP")}</p><button class="btn pri" data-a="adultOk">${t("adultOk")}</button><button class="btn ghost" data-a="closeModal">${t("cancel")}</button>`); }
 let PENDING = null;
 
+/* ---------- Autres jeux, ouverts dans New World ----------
+   Ajouter un jeu : une ligne ici, son texte dans I, sa couleur .game.<k>, et son dossier sur le site Games.
+   Même adresse pour tous : essais (tg_deb_<k>), codes (tg_c_<k>) et Pass (tg_c_pass) sont donc partagés. */
+const HUB = [ {k:"sd", n:"Showdown", d:"../showdown/", c:"#4f1f42"}, {k:"fm", n:"Full Moon", d:"../full-moon/", c:"#2a1a4e"} ];
+const lsRaw = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+function hubState(k){
+  if(lsRaw("tg_c_pass") || lsRaw("tg_c_"+k)) return ["check",t("hubOk")];
+  const deb=+lsRaw("tg_deb_"+k); if(!deb) return ["gift",t("hubNew")];
+  const left=deb+7*864e5-Date.now(); if(left<=0 || lsRaw("tg_tz_"+k)==="1") return ["lock",t("hubEnd")];
+  const d=Math.floor(left/864e5); return ["timer", d>=1?t("hubLeft",{n:d}):t("hubLast")];
+}
+const hubTile = g => { const e=hubState(g.k); return `<div class="game ext ${g.k}" data-a="hubOpen" data-v="${g.k}"><img src="${g.d}icon-192.png" alt="" width="64" height="64"><div><h2>${g.n}</h2><p>${t(g.k+"Sub")}</p><span class="chip">[[i:${e[0]}]] ${e[1]}</span></div></div>`; };
+let HUBG=null;
+const themeC = c => { const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=c; };
+async function hubOpen(k){
+  const g=HUB.find(x=>x.k===k); if(!g || HUBG) return; HUBG=g;
+  if(!navigator.onLine){ let ok=null; try{ ok=await caches.match(g.d+"index.html"); }catch(e){} if(!ok){ HUBG=null; return toast(t("hubNet")); } }
+  const d=document.createElement("div"); d.id="hub"; d.style.background=g.c;
+  d.innerHTML=`<div class="wait">${t("hubWait")}</div><iframe title="${g.n}" src="${g.d}" allow="autoplay; fullscreen; screen-wake-lock; web-share; clipboard-write; vibrate"></iframe>`;
+  const f=d.querySelector("iframe"); f.onload=()=>{ const w=d.querySelector(".wait"); if(w) w.remove(); try{ f.contentWindow.focus(); }catch(e){} };
+  document.body.appendChild(d); document.body.style.overflow="hidden"; themeC(g.c);
+  try{ history.pushState({hub:1},""); }catch(e){}
+}
+async function hubShut(){
+  const d=$("#hub"); if(d) d.remove(); closeModal(); HUBG=null; document.body.style.overflow=""; themeC("#331547");
+  if(!ST.lic.active) ST.lic=await LIC.init();   // un Pass entré dans un autre jeu ouvre aussi New World
+  render();
+}
+/* Appelé par le bouton « Tous les jeux » de chaque jeu. */
+window.TGHUB = { close(){ if(!HUBG) return; if(history.state && history.state.hub) history.back(); else hubShut(); } };
+let HUBQ=false;
+/* Bouton retour du téléphone : ferme le jeu depuis son accueil, demande d'abord pendant une partie. */
+addEventListener("popstate", () => {
+  if(!HUBG) return;
+  let home=true; try{ const w=$("#hub iframe").contentWindow; home = !w.tgAccueil || w.tgAccueil(); }catch(e){}
+  if(home || HUBQ){ HUBQ=false; return hubShut(); }
+  try{ history.pushState({hub:1},""); }catch(e){}
+  modal(`<h2>${t("hubQuitT",{g:HUBG.n})}</h2><p>${t("hubQuitP")}</p><button class="btn pri" data-a="closeModal">${t("hubStay")}</button><button class="btn ghost" data-a="hubQuit">${t("hubQuit")}</button>`);
+});
+/* Prépare les autres jeux pour le hors ligne, sans lancer leur essai. */
+function hubReady(){ HUB.forEach(g=>navigator.serviceWorker.register(g.d+"sw.js",{scope:g.d}).then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{})); }
+
 const SCREENS = {};
 SCREENS.home = () => {
   let trial = "";
@@ -1747,6 +1796,8 @@ SCREENS.home = () => {
   <div class="game intrus" data-a="startGame" data-v="intrus"><span class="emo">[[i:incognito]]</span><h2>${t("intrus")}</h2><p>${t("intrusSub")}</p></div>
   <div class="game blitz" data-a="startGame" data-v="blitz"><span class="emo">[[i:zap]]</span><h2>${t("blitz")}</h2><p>${t("blitzSub")}</p></div>
   <div class="game party" data-a="startGame" data-v="party"><span class="emo">[[i:sparkles]]</span><h2>${t("party")}</h2><p>${t("partySub")}</p></div>
+  <h2 class="sect">${t("hubT")}</h2>
+  ${HUB.map(hubTile).join("")}
   ${installCard(true)}
   <div class="grid2"><button class="btn ghost" data-a="go" data-v="groups">[[i:users]] ${t("groups")}</button><button class="btn ghost" data-a="go" data-v="settings">[[i:sliders]] ${t("settings")}</button></div>
   <div class="foot">${t("madeBy")} · <a href="${APP.home}" target="_blank" rel="noopener">${t("moreT")}</a> · v${APP.version}</div>`;
@@ -2504,6 +2555,8 @@ async function shareRes(game){
 
 /* =================== ACTIONS =================== */
 const ACT = {
+  hubOpen: v => hubOpen(v),
+  hubQuit: () => { HUBQ=true; closeModal(); TGHUB.close(); },
   go: v => go(v),
   copyLink: () => { const h=location.href.split("#")[0]; (navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(()=>toast(t("linkCopied"))).catch(()=>prompt("",h)); },
   install: () => { if(INSTALL_EVT){ const e=INSTALL_EVT; e.prompt(); (e.userChoice||Promise.resolve()).then(()=>{ INSTALL_EVT=null; render(); }); } else go("settings"); },
@@ -2723,7 +2776,7 @@ document.addEventListener("input", e => {
   $("#app").innerHTML = `<div class="center" style="margin-top:40vh"><div class="logo">New World</div></div>`;
   ST.lic = await LIC.init();
   render(); serieCheck();
-  if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{});
+  if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").then(r=>{ try{ r.update(); }catch(e){} hubReady(); }).catch(()=>{});
 })();
 </script>
 </body>
