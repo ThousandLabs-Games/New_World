@@ -1,11 +1,13 @@
 /* New World — service worker : appli disponible hors ligne, mises à jour automatiques */
-const CACHE = 'newworld-v26';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png'];
+const CACHE = 'newworld-v27';
+const ASSETS = ['./', './index.html', './secours.js', './secours.html', './manifest.webmanifest', './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, {cache: 'reload'}))))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('newworld-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const good = res => res && res.ok && !res.redirected && res.type === 'basic';
+  /* page d'arrivée du site de secours : jamais confondue avec la page de l'appli */
+  if (/\/secours\.html$/.test(new URL(r.url).pathname)) { e.respondWith(fetch(r).catch(() => caches.match('./secours.html'))); return; }
   if (r.mode === 'navigate') {
     const net = fetch(r).then(res => { if (good(res)) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); } return res; });
     e.waitUntil(net.then(() => {}, () => {}));
